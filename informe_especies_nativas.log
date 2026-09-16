@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.12.12)  19 JUL 2026 20:05
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (TeX Live 2025) (preloaded format=pdflatex 2025.12.12)  16 SEP 2026 15:48
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -568,7 +568,7 @@ Package: float 2001/11/08 v1.3d Float enhancements (AL)
 \@floatcapt=\box88
 )
 Package hyperref Info: Option `colorlinks' set `true' on input line 44.
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 135.
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 190.
  (c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/t1lmr.fd
 File: t1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 ) (c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/l3backend/l3backend-pdftex.def
@@ -577,31 +577,31 @@ File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 ) (./informe_especies_nativas.aux)
 \openout1 = `informe_especies_nativas.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 135.
-LaTeX Font Info:    ... okay on input line 135.
-LaTeX Info: Redefining \microtypecontext on input line 135.
-Package microtype Info: Applying patch `item' on input line 135.
-Package microtype Info: Applying patch `toc' on input line 135.
-Package microtype Info: Applying patch `eqnum' on input line 135.
-Package microtype Info: Applying patch `footnote' on input line 135.
-Package microtype Info: Applying patch `verbatim' on input line 135.
-LaTeX Info: Redefining \microtypesetup on input line 135.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 190.
+LaTeX Font Info:    ... okay on input line 190.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 190.
+LaTeX Font Info:    ... okay on input line 190.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 190.
+LaTeX Font Info:    ... okay on input line 190.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 190.
+LaTeX Font Info:    ... okay on input line 190.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 190.
+LaTeX Font Info:    ... okay on input line 190.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 190.
+LaTeX Font Info:    ... okay on input line 190.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 190.
+LaTeX Font Info:    ... okay on input line 190.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 190.
+LaTeX Font Info:    ... okay on input line 190.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 190.
+LaTeX Font Info:    ... okay on input line 190.
+LaTeX Info: Redefining \microtypecontext on input line 190.
+Package microtype Info: Applying patch `item' on input line 190.
+Package microtype Info: Applying patch `toc' on input line 190.
+Package microtype Info: Applying patch `eqnum' on input line 190.
+Package microtype Info: Applying patch `footnote' on input line 190.
+Package microtype Info: Applying patch `verbatim' on input line 190.
+LaTeX Info: Redefining \microtypesetup on input line 190.
 Package microtype Info: Generating PDF output.
 Package microtype Info: Character protrusion enabled (level 2).
 Package microtype Info: Using default protrusion set `alltext'.
@@ -655,128 +655,170 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 48
  (c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
-Package hyperref Info: Link coloring ON on input line 135.
+Package hyperref Info: Link coloring ON on input line 190.
  (./informe_especies_nativas.out) (./informe_especies_nativas.out)
 \@outlinefile=\write4
 \openout4 = `informe_especies_nativas.out'.
 
-Package hyperref Info: Option `pageanchor' set `false' on input line 137.
+Package hyperref Info: Option `pageanchor' set `false' on input line 192.
+LaTeX Font Info:    Trying to load font information for T1+ptm on input line 207.
+ (c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/t1ptm.fd
+File: t1ptm.fd 2001/06/04 font definitions for T1/ptm.
+) (c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg
+File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
+)
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 209.
+ (c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 233.
+ (c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
  [1
 
-{c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}]
-Package hyperref Info: Option `pageanchor' set `true' on input line 174.
+{c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc}{c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc}]
+Package hyperref Info: Option `pageanchor' set `true' on input line 246.
  (./informe_especies_nativas.toc
-LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 5.
+LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 2.
  (c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OML+lmm on input line 5.
+LaTeX Font Info:    Trying to load font information for OML+lmm on input line 2.
  (c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 5.
+LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 2.
  (c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 5.
+LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 2.
  (c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10.95> on input line 5.
+(Font)              <10.95> on input line 2.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 5.
+(Font)              <8> on input line 2.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 5.
+(Font)              <6> on input line 2.
 )
 \tf@toc=\write5
 \openout5 = `informe_especies_nativas.toc'.
 
- [1]
-Overfull \hbox (1.773pt too wide) in paragraph at lines 199--199
+ [1] [2] [3]
+Overfull \hbox (1.773pt too wide) in paragraph at lines 310--310
 []|\T1/lmr/bx/n/10.95 (-20) Riego\T1/lmr/m/n/10.95 (-20) : demanda hídrica orientativa durante la temporada de establecimiento (octubre--
  []
 
 
-Underfull \hbox (badness 10000) in paragraph at lines 221--221
+Underfull \hbox (badness 10000) in paragraph at lines 332--332
 []|\T1/lmr/bx/n/9 (+20) Maravilla de
  []
 
 
-Underfull \hbox (badness 2126) in paragraph at lines 224--224
+Underfull \hbox (badness 10000) in paragraph at lines 333--333
+[]|\T1/lmr/bx/n/9 (+20) Ruby /
+ []
+
+
+Underfull \hbox (badness 2126) in paragraph at lines 335--335
 []|\T1/lmr/m/n/9 (+20) Herb. su-cu-
  []
 
-[2]
-<imagenes/corontillo.jpg, id=141, 1003.75pt x 752.8125pt>
+[4]
+<imagenes/corontillo.jpg, id=148, 963.6pt x 963.6pt>
 File: imagenes/corontillo.jpg Graphic file (type jpg)
 <use imagenes/corontillo.jpg>
-Package pdftex.def Info: imagenes/corontillo.jpg  used on input line 242.
-(pdftex.def)             Requested size: 156.16165pt x 117.12123pt.
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 247.
+Package pdftex.def Info: imagenes/corontillo.jpg  used on input line 353.
+(pdftex.def)             Requested size: 156.1641pt x 156.1641pt.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 358.
  (c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-) [3{c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc} <./imagenes/corontillo.jpg>]
-<imagenes/huingan.jpg, id=149, 376.40625pt x 501.875pt>
+) [5{c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}{c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc} <./imagenes/corontillo.jpg>]
+<imagenes/huingan.jpg, id=155, 376.40625pt x 501.875pt>
 File: imagenes/huingan.jpg Graphic file (type jpg)
 <use imagenes/huingan.jpg>
-Package pdftex.def Info: imagenes/huingan.jpg  used on input line 268.
+Package pdftex.def Info: imagenes/huingan.jpg  used on input line 380.
 (pdftex.def)             Requested size: 117.3682pt x 156.49094pt.
- [4 <./imagenes/huingan.jpg>]
-<imagenes/quebracho.jpg, id=154, 770.88pt x 578.16pt>
+ [6 <./imagenes/huingan.jpg>]
+<imagenes/quebracho.jpg, id=161, 770.88pt x 578.16pt>
 File: imagenes/quebracho.jpg Graphic file (type jpg)
 <use imagenes/quebracho.jpg>
-Package pdftex.def Info: imagenes/quebracho.jpg  used on input line 294.
+Package pdftex.def Info: imagenes/quebracho.jpg  used on input line 407.
 (pdftex.def)             Requested size: 156.16116pt x 117.12086pt.
- [5 <./imagenes/quebracho.jpg>]
-<imagenes/pingo-pingo.jpg, id=159, 1003.75pt x 669.50125pt>
+ [7 <./imagenes/quebracho.jpg>]
+<imagenes/pingo-pingo.jpg, id=167, 1003.75pt x 669.50125pt>
 File: imagenes/pingo-pingo.jpg Graphic file (type jpg)
 <use imagenes/pingo-pingo.jpg>
-Package pdftex.def Info: imagenes/pingo-pingo.jpg  used on input line 324.
+Package pdftex.def Info: imagenes/pingo-pingo.jpg  used on input line 438.
 (pdftex.def)             Requested size: 156.16165pt x 104.15982pt.
- [6 <./imagenes/pingo-pingo.jpg>]
-<imagenes/malva-de-cerro.jpg, id=166, 863.225pt x 456.70625pt>
+ [8 <./imagenes/pingo-pingo.jpg>]
+<imagenes/malva-de-cerro.jpg, id=172, 863.225pt x 456.70625pt>
 File: imagenes/malva-de-cerro.jpg Graphic file (type jpg)
 <use imagenes/malva-de-cerro.jpg>
-Package pdftex.def Info: imagenes/malva-de-cerro.jpg  used on input line 350.
+Package pdftex.def Info: imagenes/malva-de-cerro.jpg  used on input line 465.
 (pdftex.def)             Requested size: 156.1641pt x 82.62169pt.
- [7 <./imagenes/malva-de-cerro.jpg>]
-<imagenes/maravilla-de-campo.jpg, id=171, 1027.84pt x 687.56876pt>
+ [9 <./imagenes/malva-de-cerro.jpg>]
+<imagenes/maravilla-de-campo.jpg, id=177, 1027.84pt x 687.56876pt>
 File: imagenes/maravilla-de-campo.jpg Graphic file (type jpg)
 <use imagenes/maravilla-de-campo.jpg>
-Package pdftex.def Info: imagenes/maravilla-de-campo.jpg  used on input line 376.
+Package pdftex.def Info: imagenes/maravilla-de-campo.jpg  used on input line 491.
 (pdftex.def)             Requested size: 156.16115pt x 104.46327pt.
- [8 <./imagenes/maravilla-de-campo.jpg>] [9] [10] [11] [12] (./informe_especies_nativas.aux)
+ [10 <./imagenes/maravilla-de-campo.jpg>]
+<imagenes/ruby.jpg, id=182, 1027.84pt x 770.88pt>
+File: imagenes/ruby.jpg Graphic file (type jpg)
+<use imagenes/ruby.jpg>
+Package pdftex.def Info: imagenes/ruby.jpg  used on input line 519.
+(pdftex.def)             Requested size: 156.16115pt x 117.12086pt.
+ [11 <./imagenes/ruby.jpg>]
+<imagenes/mirabilis-ovata.jpg, id=187, 411.136pt x 308.352pt>
+File: imagenes/mirabilis-ovata.jpg Graphic file (type jpg)
+<use imagenes/mirabilis-ovata.jpg>
+Package pdftex.def Info: imagenes/mirabilis-ovata.jpg  used on input line 544.
+(pdftex.def)             Requested size: 156.17056pt x 117.12791pt.
+ [12 <./imagenes/mirabilis-ovata.jpg>]
+<imagenes/pata-de-guanaco.jpg, id=193, 2055.68pt x 1361.085pt>
+File: imagenes/pata-de-guanaco.jpg Graphic file (type jpg)
+<use imagenes/pata-de-guanaco.jpg>
+Package pdftex.def Info: imagenes/pata-de-guanaco.jpg  used on input line 567.
+(pdftex.def)             Requested size: 156.14548pt x 103.38538pt.
+ [13 <./imagenes/pata-de-guanaco.jpg>]
+<imagenes/poquil.jpg, id=198, 1084.05pt x 1084.05pt>
+File: imagenes/poquil.jpg Graphic file (type jpg)
+<use imagenes/poquil.jpg>
+Package pdftex.def Info: imagenes/poquil.jpg  used on input line 590.
+(pdftex.def)             Requested size: 156.16594pt x 156.16594pt.
+ [14 <./imagenes/poquil.jpg>]
+Underfull \hbox (badness 2932) in paragraph at lines 642--643
+[]\T1/lmr/bx/n/10.95 (+20) Estabilidad del sus-trato: \T1/lmr/m/n/10.95 (+20) es-
+ []
+
+[15] [16] (./informe_especies_nativas.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-10-24>
  ***********
-
-
-Package rerunfilecheck Warning: File `informe_especies_nativas.out' has changed.
-(rerunfilecheck)                Rerun to get outlines right
-(rerunfilecheck)                or use package `bookmark'.
-
-Package rerunfilecheck Info: Checksums for `informe_especies_nativas.out':
-(rerunfilecheck)             Before: 8F5070FC8C5D08DC48F71E80F19BA00A;3684
-(rerunfilecheck)             After:  9935390A01FBDDCD83523B22756CB3EB;3587.
+Package rerunfilecheck Info: File `informe_especies_nativas.out' has not changed.
+(rerunfilecheck)             Checksum: DCB6A9DEA705564191AB93F56B086F9C;3435.
  ) 
 Here is how much of TeX's memory you used:
- 26688 strings out of 469501
- 534591 string characters out of 5467320
- 999920 words of memory out of 5000000
- 54733 multiletter control sequences out of 15000+600000
- 685172 words of font info for 152 fonts, out of 8000000 for 9000
+ 26941 strings out of 469501
+ 539223 string characters out of 5467320
+ 1001105 words of memory out of 5000000
+ 54955 multiletter control sequences out of 15000+600000
+ 701029 words of font info for 169 fonts, out of 8000000 for 9000
  14 hyphenation exceptions out of 8191
  84i,13n,94p,1021b,911s stack positions out of 10000i,1000n,20000p,200000b,200000s
-
-pdfTeX warning (dest): name{section.9} has been referenced but does not exist, replaced by a fixed one
-
-<c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx9.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr12.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr9.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb>
-Output written on informe_especies_nativas.pdf (13 pages, 1901277 bytes).
+<c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx10.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx12.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmbx9.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr10.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr9.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmri10.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/public/lm/lmtt10.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmb8a.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmr8a.pfb><c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on informe_especies_nativas.pdf (17 pages, 3428320 bytes).
 PDF statistics:
- 246 PDF objects out of 1000 (max. 8388607)
- 205 compressed objects within 3 object streams
- 37 named destinations out of 1000 (max. 500000)
- 32995 words of extra memory for PDF output out of 35830 (max. 10000000)
+ 277 PDF objects out of 1000 (max. 8388607)
+ 222 compressed objects within 3 object streams
+ 40 named destinations out of 1000 (max. 500000)
+ 35055 words of extra memory for PDF output out of 35830 (max. 10000000)
 

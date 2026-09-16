@@ -43,6 +43,23 @@
     pdfauthor={}
 }
 
+% ---------------------------------------------------------------------------
+% Tipografías de portada (familia Times, con contornos Type1 disponibles
+% en esta instalación de TeX Live/psnfss; se usa solo en la carátula
+% mediante estos comandos, sin alterar la tipografía del resto del informe).
+% ---------------------------------------------------------------------------
+\newcommand{\CoverEyebrowFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{11}{13}\selectfont}
+\newcommand{\CoverTitleFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{29}{34}\selectfont}
+\newcommand{\CoverSubtitleFont}{\fontfamily{ptm}\selectfont\itshape\fontsize{13}{17}\selectfont}
+\newcommand{\CoverCreditFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{11}{14}\selectfont}
+\newcommand{\CoverCreditLabelFont}{\fontfamily{ptm}\selectfont\itshape\fontsize{10.5}{13}\selectfont}
+\newcommand{\CoverFooterFont}{\fontfamily{ptm}\selectfont\fontsize{11}{13}\selectfont}
+
+% Ruta de la imagen de portada: reemplázala por la foto definitiva del
+% espacio o de la comunidad. Mientras no exista, se muestra un recuadro
+% de referencia para que el diseño no se rompa.
+\newcommand{\PortadaImagen}{imagenes/portada.jpg}
+
 \pagestyle{fancy}
 \fancyhf{}
 \lhead{\textcolor{TextGray}{Informe de especies nativas}}
@@ -73,6 +90,44 @@
   \begin{tikzpicture}[baseline=-0.55ex,scale=0.16]
     \fill[ForestGreen] (0,1.6) .. controls (-1.15,0.1) and (-1.15,-0.85) ..
       (0,-1.6) .. controls (1.15,-0.85) and (1.15,0.1) .. (0,1.6) -- cycle;
+  \end{tikzpicture}%
+}
+
+% ---------------------------------------------------------------------------
+% Iconos temáticos para la sección "Complementación entre especies"
+% (capas = estratificación, raíz = sinergia nutricional, escudo = control
+% de plagas, círculos enlazados = compatibilidad agroecológica).
+% ---------------------------------------------------------------------------
+% Nota: estos cuatro íconos se usan sobre fondo ForestGreen (barra de
+% título de las tarjetas), por lo que se dibujan en blanco/dorado, nunca
+% en ForestGreen, para no volverse invisibles contra el fondo.
+\newcommand{\layericon}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.20]
+    \draw[white,line width=2.2pt,line cap=round] (-0.9,0.9) -- (0.9,0.9);
+    \draw[white,line width=2.2pt,line cap=round] (-0.65,0) -- (0.65,0);
+    \draw[AccentGold,line width=2.2pt,line cap=round] (-0.4,-0.9) -- (0.4,-0.9);
+  \end{tikzpicture}%
+}
+\newcommand{\rooticon}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.20]
+    \draw[white,line width=1.8pt] (0,0) circle (1.0);
+    \draw[AccentGold,line width=2.2pt,line cap=round] (-0.55,0) -- (0.55,0);
+    \draw[AccentGold,line width=2.2pt,line cap=round] (0,-0.55) -- (0,0.55);
+  \end{tikzpicture}%
+}
+\newcommand{\shieldicon}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.20]
+    \draw[white,line width=1.8pt,rounded corners=1pt]
+      (-0.9,0.95) -- (0.9,0.95) -- (0.9,-0.1)
+      .. controls (0.9,-0.75) and (0.4,-1.05) .. (0,-1.2)
+      .. controls (-0.4,-1.05) and (-0.9,-0.75) .. (-0.9,-0.1) -- cycle;
+    \draw[AccentGold,line width=2.4pt,line cap=round,line join=round] (-0.42,-0.05) -- (-0.1,-0.4) -- (0.5,0.35);
+  \end{tikzpicture}%
+}
+\newcommand{\linkicon}{%
+  \begin{tikzpicture}[baseline=-0.55ex,scale=0.20]
+    \draw[white,line width=1.8pt] (-0.5,0) circle (0.95);
+    \draw[AccentGold,line width=1.8pt] (0.5,0) circle (0.95);
   \end{tikzpicture}%
 }
 
@@ -136,46 +191,102 @@ Función en el espacio: & #8
 
 \hypersetup{pageanchor=false}
 \begin{titlepage}
+    % -----------------------------------------------------------------
+    % Fondo decorativo: franja superior e inferior en verde, con acentos
+    % circulares. Todo el texto queda sobre verde sólido o sobre la arena
+    % clara, nunca a caballo entre ambos, para que se lea con contraste.
+    % -----------------------------------------------------------------
     \begin{tikzpicture}[remember picture,overlay]
         \fill[WarmSand] (current page.south west) rectangle (current page.north east);
-        \fill[ForestGreen] (current page.north west) rectangle ([xshift=6.2cm]current page.south west);
-        \fill[SoftGreen] ([xshift=4.8cm,yshift=-3cm]current page.north west) circle (3.8cm);
-        \fill[AccentGold, opacity=0.22] ([xshift=12cm,yshift=-13cm]current page.north west) circle (4.6cm);
-        \draw[white, line width=1.4pt, opacity=0.85] ([xshift=1.3cm,yshift=-3cm]current page.north west) -- ([xshift=4.8cm,yshift=-3cm]current page.north west);
-        \draw[white, line width=1.4pt, opacity=0.85] ([xshift=1.3cm,yshift=-4cm]current page.north west) -- ([xshift=4.0cm,yshift=-4cm]current page.north west);
+        \fill[ForestGreen] (current page.north west) rectangle ([yshift=-7.4cm]current page.north east);
+        \fill[ForestGreen] (current page.south west) rectangle ([yshift=2.4cm]current page.south east);
+        \fill[SoftGreen, opacity=0.4] ([xshift=-2.6cm,yshift=-7.4cm]current page.north west) circle (3.6cm);
+        \fill[AccentGold, opacity=0.20] ([xshift=19cm,yshift=-7.4cm]current page.north west) circle (3.2cm);
+        \fill[AccentGold, opacity=0.16] ([xshift=1.5cm,yshift=1.5cm]current page.south west) circle (3.8cm);
+        \draw[AccentGold, line width=1.1pt] ([xshift=4.2cm,yshift=-6.35cm]current page.north west) -- ([xshift=16.8cm,yshift=-6.35cm]current page.north west);
+        \node[anchor=north, text=SoftGreen, font=\CoverEyebrowFont, align=center] at ([yshift=-1.05cm]current page.north) {I N F O R M E \ \ T É C N I C O};
+        \node[anchor=north, text=white, font=\CoverTitleFont, align=center, text width=15.5cm] at ([yshift=-1.95cm]current page.north) {Especies nativas para plantación};
+        \node[anchor=south, text=white, font=\CoverFooterFont, align=center] at ([yshift=0.85cm]current page.south) {\textbf{Proyecto} · Bosque Miyawaki};
     \end{tikzpicture}
 
-    \vspace*{2.2cm}
-    {\color{black}\large\bfseries Informe técnico}\par
-    \vspace{0.8cm}
-    {\color{black}\Huge\bfseries Especies nativas para plantación}\par
-    \vspace{0.8cm}
-    {\color{black}\Large Selección visual y fichas de especies para un espacio de restauración}\par
+    \begin{center}
+    \vspace*{7.7cm}
+    {\CoverSubtitleFont\color{DeepGreen}
+        Selección visual y fichas de especies\\ para un espacio de restauración}\par
 
-    \vspace{2.5cm}
-    \begin{tcolorbox}[
-        width=0.72\textwidth,
-        colback=white,
-        colframe=ForestGreen,
-        arc=3mm,
-        boxrule=0.9pt,
-        left=4mm,
-        right=4mm,
-        top=3mm,
-        bottom=3mm
-    ]
-    \textbf{Objetivo del documento}\par
-    Presentar las especies nativas y endémicas que se utilizarán en la plantación de Tierra Amigos. El informe permite comparar las especies, conocer sus requerimientos y funciones ecológicas.
-    \end{tcolorbox}
+    \vspace{0.9cm}
+    % -----------------------------------------------------------------
+    % Imagen de portada: reemplaza \PortadaImagen (definido en el
+    % preámbulo) por la ruta de la foto definitiva. Mientras no exista,
+    % se dibuja un recuadro de referencia para no romper el diseño.
+    % -----------------------------------------------------------------
+    \begin{tikzpicture}
+        \IfFileExists{\PortadaImagen}{%
+            \node[draw=ForestGreen, line width=1.3pt, inner sep=3.2mm, fill=white] {%
+                \includegraphics[width=7.6cm,height=8.6cm,keepaspectratio]{\PortadaImagen}%
+            };
+        }{%
+            \fill[SoftGreen] (0,0) rectangle (7.6,8.6);
+            \draw[ForestGreen, thick] (0.18,0.18) rectangle (7.42,8.42);
+            \node[align=center, text=DeepGreen, text width=6.2cm] at (3.8,4.3)
+                {\CoverSubtitleFont\itshape Imagen de portada\\[0.3em] \small\normalfont(coloca aquí una fotografía en \texttt{\PortadaImagen})};
+        }
+    \end{tikzpicture}\par
 
     \vfill
-    {\color{white}\large\textbf{Proyecto:} Bosque Miyawaki}\par
+    {\color{AccentGold}\rule{6.5cm}{0.8pt}}\par
+    \vspace{0.4cm}
+    {\CoverCreditLabelFont\color{TextGray} Con la colaboración de}\par
+    \vspace{0.3cm}
+    {\CoverCreditFont\color{ForestGreen}
+        Villa Parque San Carlos Cordillera \textbullet\ Contemplación Natural \textbullet\ Fundación Cerro La Ballena}\par
+    \vspace*{0.6cm}
+    \end{center}
 \end{titlepage}
 \hypersetup{pageanchor=true}
 
 \tableofcontents
 \newpage
 
+\section{Historia del proyecto}
+
+\subsection{Una alianza comunitaria}
+El proyecto Bosque Miyawaki para Tierra Amigos se realizó en conjunto con la comunidad de la Villa Parque San Carlos Cordillera. Consistió en la realización de una hermosa reforestación de especies nativas en el pasaje peatonal del sector. Fue un trabajo colaborativo en el que la iniciativa estudiantil de la UC Contemplación Natural (La Raíz) trabajó a la par con la JJVV Parque San Carlos Cordillera y la Fundación Parque Natural Cerro La Ballena. Además, se contó con el apoyo de la iniciativa estudiantil Manos en la Tierra (La Raíz), la agrupación territorial Chinitas, la donación de plantas por parte de Biocys y la colaboración en distintas labores de la Municipalidad de Puente Alto.
+
+\subsection{Seis instancias de encuentro}
+Se realizaron alrededor de seis instancias de intervención a lo largo de los meses de julio y agosto de 2026. Cada una de ellas se ejecutó de manera participativa, con el objetivo de integrar a la comunidad para que fuera parte activa en el codiseño y la posterior apropiación de su propio espacio.
+
+La primera intervención tuvo lugar el \textbf{5 de julio} con el primer encuentro comunitario en la sede vecinal Parque San Carlos Cordillera. Se contó con la participación de la Fundación Parque Natural Cerro La Ballena para presentar el proyecto a los vecinos y vecinas. Se realizaron juegos de integración y un taller denominado ``El árbol de sueños y piedras'', cuyo propósito fue recoger las expectativas de la comunidad frente al proyecto.
+
+La segunda instancia se realizó el \textbf{12 de julio} e incluyó el segundo encuentro comunitario, con talleres para adultos y niñeces. En paralelo, se llevó a cabo la primera intervención en terreno mediante la creación de una zanja de infiltración junto a la comunidad. Entre las actividades, destacó un taller enfocado en enseñar a los más jóvenes la importancia del bosque nativo y su cuidado, en el que se les nombró ``Guardianes del bosque'' y crearon maquetas del Bosque Miyawaki.
+
+La tercera y cuarta instancia se enfocaron en la preparación del terreno, la delimitación de las cercas y la instalación del sistema de riego, jornadas realizadas el \textbf{13 y 29 de julio}. Durante estos días se trabajó en el espacio junto a voluntarios y voluntarias de las distintas agrupaciones, dejando todo listo para la tan esperada reforestación e inauguración.
+
+El \textbf{1 de agosto} se llevó a cabo la gran reforestación de especies nativas junto a una jornada de convivencia e inauguración oficial, que contó con la presencia de dirigenta(s) de la JJVV, la Fundación Parque Natural Cerro La Ballena, la Municipalidad de Puente Alto, voluntarios y, por supuesto, las vecinas y vecinos. La jornada comenzó preparando y pintando las cercas y realizando los hoyos en el terreno. Superada esta etapa, cada asistente tomó una de las 39 herbáceas, arbustos o árboles para poner sus manos en la tierra y dar vida al entorno. El día culminó con la inauguración oficial y una celebración llena de conversación, compartir y alegría por haber concretado uno de los hitos más importantes.
+
+La última etapa consistió en el barnizado final, el cierre de la reforestación y la colocación de carteles educativos, los cuales fueron diseñados a mano por el equipo e instalados en conjunto con la comunidad. Con esto, el trabajo quedó concretado.
+
+\subsection{Lo que florece hoy}
+Bajo la premisa \textit{\color{ForestGreen}«solo se cuida lo que se ama y solo se ama lo que se conoce»}, esta reforestación quedó inmortalizada en nuestros corazones. Desde este 1 de agosto de 2026, las niñeces podrán visitar el bosque que con sus propias manos crearon, mientras aprenden sobre la historia del ancestral del pingo-pingo, la polinización de nuestras abejas nativas y la resiliencia del corontillo. Vecinos y vecinas podrán pasear por el pasaje peatonal, contemplar el florecer del lugar, respirar el aroma dulce de la vegetación e incluso recolectar hierbas medicinales. Las aves vendrán a alimentarse y buscar refugio; con el tiempo, las ramas de estos árboles serán cuna de vida, tal como hoy las herbáceas lo son para multitud de insectos, coleópteros y polinizadores.
+
+La regeneración de la tierra y del tejido social no se limita a unos metros cuadrados en una villa de Puente Alto; vive también en el espíritu de nuestros voluntarios, voluntarias y, sobre todo, en las niñeces que son cuna de esperanza.
+
+\subsection{Un regalo del corazón}
+Como nos compartió el equipo de delegadas y la directiva de Parque San Carlos Cordillera a través de un cariñoso presente:
+
+\begin{center}
+\color{AccentGold}\rule{4cm}{0.6pt}\\[0.5em]
+{\CoverSubtitleFont\color{DeepGreen}
+«Con este guatero de semillas,\\[0.25em]
+queremos darte las gracias por ser parte de este bosque de bolsillo.\\[0.25em]
+Que esas ganas de trabajar y tu entusiasmo se sigan fortaleciendo como la raíz de un árbol.\\[0.25em]
+Con tus manos y corazón plantaron vida, sombra y naturaleza».}\\[0.6em]
+\color{AccentGold}\rule{4cm}{0.6pt}
+\end{center}
+
+Nuestros corazones se van contentos y rebosantes por la labor entregada y por el afecto recibido. Continuaremos con el deseo firme de seguir transformando y regenerando el entorno desde la mente, el corazón y las manos, manteniendo siempre en el centro el cuidado de la vida.
+
+\newpage
 \section{Introducción}
 Se seleccionaron plantas nativas y endémicas de bajo requerimiento hídrico, capaces de adaptarse y prosperar en el contexto de escasez hídrica y sequía prolongada que afecta a la Región Metropolitana. Estas especies cumplen un rol ecológico relevante, ya que funcionan como refugio, hábitat y fuente de alimento para la fauna local, especialmente para polinizadores, como abejas nativas y mariposas, además de diversas aves.
 
@@ -219,10 +330,10 @@ Quebracho & Arbusto / arbolito & Variable & Semisombra & Moderado & Primavera / 
 Pingo Pingo & Arbusto & Variable & Pleno sol & Bajo & -- \\
 Malva de cerro & Subarbusto & Hasta 1,4 m & Pleno sol & Bajo & Primavera--otoño \\
 Maravilla de campo & Arbusto & Hasta 2 m & Pleno sol & Bajo & Primavera \\
-Ruby & Hierba / subarbusto & Variable & Pleno sol & Bajo (goteo) & Fin invierno--otoño \\
-Mirabilis ovata & Hierba perenne & Baja & Pleno sol & Muy bajo & -- \\
-Pata de guanaco & Herb. suculenta & Baja & Pleno sol & Muy bajo & Primavera--verano \\
-Poquil & Herbácea & Baja & Pleno sol & Bajo & Tras lluvias \\
+Ruby / Moradilla & Hierba / subarbusto & Variable & Pleno sol & Bajo (goteo) & Fin invierno--otoño \\
+Mirabilis ovata & Hierba perenne & 0,15--0,60 m & Pleno sol & Muy bajo & -- \\
+Pata de guanaco & Herb. suculenta & 15--70 cm & Pleno sol & Muy bajo & Primavera--verano \\
+Poquil & Herbácea & 0,15--0,60 m & Pleno sol & Bajo & Tras lluvias \\
 \end{longtable}
 \normalsize
 
@@ -249,6 +360,7 @@ El corontillo es un arbusto o pequeño árbol endémico de Chile, caracterizado 
     \item \textbf{Suelo:} se recomienda plantarlo en suelos pedregosos o rocosos, ya que estos favorecen la maduración de las cápsulas y la producción de semillas viables.
     \item \textbf{Exposición:} requiere pleno sol y se adapta bien a laderas áridas y sectores abiertos con alta radiación.
     \item \textbf{Crecimiento:} es una especie de rápido crecimiento que puede alcanzar hasta 5 metros de altura, aportando estructura vertical y sombra al espacio.
+    \item \textbf{Usos medicinales:} la infusión de sus hojas y ramas se utiliza tradicionalmente como estimulante digestivo y para aliviar afecciones respiratorias como tos, bronquitis y asma.
     \item \textbf{Compatibilidad con el sitio:} es adecuada para espacios urbanos secos y soleados. Sin embargo, se debe evitar su plantación en suelos excesivamente fértiles o blandos, ya que puede desarrollar abundante follaje, pero reducir su capacidad reproductiva.
 \end{itemize}
 
@@ -275,6 +387,7 @@ El huingán es un arbusto alto, ampliamente adaptado a condiciones de sequía, a
     \item \textbf{Multiplicación:} se multiplica con facilidad por semillas y presenta un crecimiento relativamente rápido, lo que favorece su establecimiento en proyectos de restauración o jardinería nativa.
     \item \textbf{Crecimiento:} suele presentar un hábito arbustivo, alcanzando hasta 3 metros de altura. Sus ramas son intrincadas y, en algunos casos, pueden terminar en espinas.
     \item \textbf{Suelo y clima:} prefiere suelos pobres, áridos, degradados y bien expuestos al sol. Tolera condiciones exigentes propias de la zona central, incluyendo heladas y temperaturas extremas.
+    \item \textbf{Usos medicinales:} en la medicina tradicional, sus hojas se preparan en forma de tintura y se aplican en dosis homeopáticas con fines antisépticos y para afecciones de la piel (eliminación de durezas); sus frutos se usan además para elaborar jarabe y chicha.
     \item \textbf{Compatibilidad con el sitio:} es una especie adecuada para espacios urbanos secos y soleados, especialmente en sectores donde se busca incorporar vegetación resistente, de bajo mantenimiento y con valor ecológico para la fauna local.
 \end{itemize}
 
@@ -302,6 +415,7 @@ El quebracho es una especie endémica de Chile, presente desde la Región de Coq
     \item \textbf{Siembra:} se propaga por semillas, las cuales requieren estratificación previa para favorecer su germinación.
     \item \textbf{Beneficio edáfico:} posee la capacidad de fijar nitrógeno en el suelo mediante simbiosis radicular, lo que contribuye a mejorar la fertilidad del sitio y favorece el establecimiento de otras especies vegetales.
     \item \textbf{Sensibilidad:} es una especie sensible a las heladas, por lo que se recomienda ubicarla en sectores protegidos, especialmente durante sus primeras etapas de establecimiento.
+    \item \textbf{Usos medicinales:} sus hojas se emplean como laxante, y la corteza y semillas como astringente. La infusión de su corteza y raíces se aplica para afecciones renales y para reducir las flatulencias.
     \item \textbf{Compatibilidad con el sitio:} es adecuada para procesos de restauración de laderas degradadas y espacios urbanos secos. Para favorecer su establecimiento, se recomienda elegir un lugar a semisombra, especialmente al momento del trasplante.
     \item \textbf{Manejo agronómico recomendado:} en la Región Metropolitana se recomienda aplicar riego activo entre octubre y abril, con un volumen aproximado de 8 litros semanales por planta. El riego debe aplicarse lejos del cuello del tronco para evitar problemas asociados a hongos. Durante los meses de mayor calor, especialmente enero y febrero, se sugiere dividir el riego en dos aplicaciones semanales.
 \end{itemize}
@@ -332,6 +446,7 @@ El pingo pingo es un arbusto nativo de hábitos postrados o erectos, altamente a
     \item \textbf{Suelo y plantación:} se recomienda plantarlo en sustratos pedregosos o erosionados, ya que estas condiciones favorecen su desarrollo, floración y fructificación. Es importante evitar suelos excesivamente enriquecidos con materia orgánica, porque pueden estimular el crecimiento vegetativo de tallos e inhibir la floración.
     \item \textbf{Multiplicación:} puede reproducirse mediante semillas o por fraccionamiento de rizomas, lo que facilita su propagación en proyectos de restauración o jardinería nativa.
     \item \textbf{Riego:} requiere un bajo aporte hídrico, con un volumen aproximado de 4 litros semanales por planta durante la etapa de establecimiento.
+    \item \textbf{Usos medicinales:} la decocción de sus ramas se utiliza para tratar problemas urinarios y prostáticos, actuando como depurativo y diurético suave. También se emplea para calmar dolores estomacales y resfríos.
 \end{itemize}
 
 \newpage
@@ -382,7 +497,8 @@ La maravilla de campo, también conocida como incienso, es un arbusto endémico 
     \item \textbf{Ciclo biológico:} una característica particular de esta especie es que sus hojas se marchitan durante el verano, pero permanecen adheridas a las ramas. Esta adaptación le permite enfrentar períodos de alta sequedad ambiental.
     \item \textbf{Crecimiento:} es un arbusto erecto, muy ramificado, que puede alcanzar hasta 2 metros de altura. Sus hojas exudan una resina aromática que actúa como barrera impermeable, ayudando a reducir la pérdida de humedad.
     \item \textbf{Suelo y plantación:} se adapta bien a suelos pobres, secos, erosionados o degradados, por lo que resulta adecuada para laderas, bordes de caminos y sectores con baja disponibilidad hídrica.
-    \item \textbf{Usos:} es valorada en apicultura por su aporte floral para polinizadores. Además, posee usos en la medicina tradicional y su resina ha sido utilizada históricamente como incienso.
+    \item \textbf{Usos:} es valorada en apicultura por su aporte floral para polinizadores, y su resina ha sido utilizada históricamente como incienso.
+    \item \textbf{Usos medicinales:} la aplicación de ungüentos elaborados con sus hojas y tallos se utiliza en la medicina tradicional para tratar afecciones de las vías urinarias, contrarrestar la gonorrea y ablandar durezas o tumores.
     \item \textbf{Riego:} requiere bajo aporte hídrico, con un volumen aproximado de entre 4 y 8 litros semanales por planta, dependiendo de su tamaño y etapa de establecimiento.
     \item \textbf{Compatibilidad con el sitio:} presenta una alta plasticidad agroecológica, adaptándose a distintas condiciones de la Región Metropolitana. Su carácter pionero la hace especialmente útil para colonizar suelos erosionados o degradados, aportar cobertura vegetal y favorecer la llegada de polinizadores.
 \end{itemize}
@@ -390,103 +506,208 @@ La maravilla de campo, también conocida como incienso, es un arbusto endémico 
 \newpage
 
 \Needspace{7cm}
-\subsection{Ruby}
-\speciescard{Ruby}{imagenes/ruby.jpg}{Ruby}{Alternanthera porrigens}{Hierba perenne o subarbusto}{Pleno sol}{Bajo, riego localizado}{Cobertura de suelo, atracción de polinizadores y protección del sustrato}{}
-Es una hierba perenne o subarbusto muy valorado por el color intenso de sus inflorescencias.
+\subsection{Ruby / Moradilla}
+
+\speciescard
+{Ruby / Moradilla}
+{imagenes/ruby.jpg}
+{Ruby / Moradilla}
+{Alternanthera porrigens}
+{Hierba perenne o subarbusto}
+{Pleno sol}
+{Bajo, riego localizado por goteo}
+{Cobertura de suelo, atracción de polinizadores nativos y protección del sustrato}
+
+La moradilla es una hierba perenne siempreverde de la familia de las amarantáceas, nativa del norte de Chile y exótica en Chile central. Su distribución natural se extiende desde la Región de Arica y Parinacota hasta la Región de Valparaíso, lo que le otorga pertinencia para proyectos de jardinería nativa en la zona central. Es una especie resistente, muy valorada por su prolongada floración y por su capacidad de atraer abejas nativas. Sus flores son pequeñas y se agrupan en inflorescencias cubiertas por brácteas rojizas.
 \begin{itemize}[leftmargin=1.2cm]
-     \item \textbf{Ciclo biológico:} produce pequeños capítulos florales de color púrpura a rojo intenso (tono ``ruby''), muy vistosos, y mantiene su follaje persistente durante todo el año.
+    \item \textbf{Ciclo biológico:} produce pequeños capítulos florales de color púrpura a rojo intenso (tono ``ruby''), muy vistosos, y mantiene su follaje persistente durante todo el año.
     \item \textbf{Ciclo de floración:} se extiende desde el final del invierno hasta el otoño.
-    \item \textbf{Condiciones de plantación:} su productividad se optimiza en suelos pedregosos; es muy sensible al exceso de humedad.
+    \item \textbf{Suelo y plantación:} presenta productividad media; es mayor en suelos pedregosos regados por goteo y disminuye en suelos con materia orgánica regados por aspersión. Su productividad se optimiza en suelos pedregosos y es muy sensible al exceso de humedad.
     \item \textbf{Exposición:} requiere pleno sol y es ideal para ambientes costeros.
     \item \textbf{Riego:} se recomienda riego localizado por goteo, evitando mojar el follaje por aspersión.
+    \item \textbf{Compatibilidad con el sitio:} florece y fructifica tanto en suelos pedregosos como con materia orgánica, y tolera riego por goteo o por aspersión. Es medianamente tolerante y atrae polinizadores dípteros e himenópteros (abejas nativas). Recomendada para espacios intermedios o amplios, en macizos con arbustos y herbáceas o macizos herbáceos, en segundo plano; apta para parques, plazas o platabandas.
 \end{itemize}
+
+\newpage
 
 \Needspace{7cm}
 \subsection{Mirabilis ovata}
-\speciescard{Mirabilis ovata}{imagenes/mirabilis-ovata.jpg}{Mirabilis ovata}{Mirabilis ovata}{Hierba perenne xerófila}{Pleno sol}{Muy bajo}{Cobertura de suelo y aporte de biodiversidad floral}{}
-Es una hierba perenne xerófila nativa, adaptada a condiciones de aridez extrema.
+
+\speciescard
+{Mirabilis ovata}
+{imagenes/mirabilis-ovata.jpg}
+{Mirabilis ovata}
+{Mirabilis ovata}
+{Hierba perenne xerófila (0,15--0,60 m)}
+{Pleno sol}
+{Muy bajo}
+{Cobertura de suelo y aporte de biodiversidad floral}
+
+Es una hierba xerófila perenne extremadamente resistente, nativa y con presencia confirmada en la Región Metropolitana. Habita naturalmente laderas secas y afloramientos graníticos, adaptándose a condiciones de aridez extrema.
+
 \begin{itemize}[leftmargin=1.2cm]
-    \item \textbf{Estrategia de supervivencia:} posee una raíz tuberosa napiforme que reserva agua y energía.
+    \item \textbf{Crecimiento:} destaca por poseer una raíz tuberosa (napiforme) robusta que funciona como reservorio de agua y energía, lo que le permite sobrevivir a sequías absolutas y rebrotar tras periodos de latencia. Presenta tallos rojizos y una marcada diferencia entre sus hojas basales (más grandes) y las apicales (reducidas y rugosas). Se ubica en el grupo de herbáceas y cubresuelos, con alturas típicas de 0,15 a 0,60 m; aunque su raíz tuberosa es robusta, su parte aérea se mantiene en el estrato bajo.
+    \item \textbf{Fenología:} presenta una estrategia de latencia invernal o ante sequía absoluta, rebrotando con fuerza desde sus raíces cuando las condiciones son favorables. Sus flores se organizan en densas cimas protegidas por un involucro.
     \item \textbf{Ciclo reproductivo:} puede autopolinizarse enrollando los filamentos estaminales hacia el estigma.
-    \item \textbf{Hábitat de plantación:} se adapta a laderas áridas y afloramientos graníticos desde el nivel del mar hasta los 3.200 m s.\,n.\,m.
+    \item \textbf{Compatibilidad con el sitio:} altamente compatible con las laderas áridas de la región, tolerando un amplio rango altitudinal, desde el nivel del mar hasta los 3.200 m s.\,n.\,m.
 \end{itemize}
+
+\newpage
 
 \Needspace{7cm}
 \subsection{Pata de guanaco}
-\speciescard{Pata de guanaco}{imagenes/pata-de-guanaco.jpg}{Pata de guanaco}{Cistanthe grandiflora}{Herbácea suculenta perenne}{Pleno sol}{Muy bajo}{Cobertura de suelo y aporte de biodiversidad floral}{}
-Es una herbácea suculenta perenne, extremadamente resistente y de gran valor ornamental.
+
+\speciescard{Pata de guanaco}
+{imagenes/pata-de-guanaco.jpg}
+{Pata de guanaco}
+{Cistanthe grandiflora}
+{Herbácea suculenta perenne (15--70 cm)}
+{Pleno sol}
+{Muy bajo}
+{Cobertura de suelo y aporte de biodiversidad floral}
+
+Es una herbácea suculenta perenne, extremadamente resistente y de gran valor ornamental. Es una especie endémica muy frecuente en la zona central de Chile, presente en valles interiores y faldas de cerros de la Región Metropolitana.
 \begin{itemize}[leftmargin=1.2cm]
-    \item \textbf{Ciclo de floración:} produce flores magenta brillante principalmente durante primavera y verano.
+    \item \textbf{Crecimiento:} herbácea suculenta perenne de crecimiento horizontal o rastrero, que alcanza entre 15 y 70 cm de altura (se han registrado ejemplares de hasta 70 cm; en clasificaciones generales de especies cubresuelos se ubica en el rango de 0,15 a 0,60 m).
+    \item \textbf{Fenología:} su floración principal ocurre durante la primavera y el verano (algunos registros indican de enero a junio), produciendo flores de color magenta o fucsia muy llamativas.
     \item \textbf{Multiplicación:} se propaga con gran facilidad mediante semillas y esquejes.
-    \item \textbf{Resistencia:} puede sobrevivir más de dos meses sin riego en pleno verano; tolera heladas de hasta -5\,\textdegree C, pero no nieve.
+    \item \textbf{Compatibilidad con el sitio:} tiene un comportamiento hídrico excepcional, puede sobrevivir más de dos meses sin riego en pleno verano sin mostrar signos de deshidratación; aunque prefiere condiciones secas, curiosamente también tolera ciertos excesos de humedad edáfica. Requiere pleno sol y suelos con excelente drenaje; tolera heladas de hasta -5\,\textdegree C, pero es intolerante a la nieve.
 \end{itemize}
+
+\newpage
 
 \Needspace{7cm}
 \subsection{Poquil}
-\speciescard{Poquil}{imagenes/poquil.jpg}{Poquil}{Helenium aromaticum / H. glaucum}{Herbácea del secano semiárido}{Pleno sol}{Bajo}{Cobertura de suelo y aporte de biodiversidad floral}{}
-Este complejo de especies herbáceas es típico del secano semiárido.
+
+\speciescard
+{Poquil}
+{imagenes/poquil.jpg}
+{Poquil}
+{Helenium glaucum}
+{Herbácea del secano semiárido (0,15--0,60 m)}
+{Pleno sol}
+{Bajo}
+{Cobertura de suelo y aporte de biodiversidad floral}
+
+Este complejo de especies herbáceas es típico del secano semiárido. Es una hierba endémica distribuida naturalmente en la Región Metropolitana y zonas adyacentes.
 \begin{itemize}[leftmargin=1.2cm]
-    \item \textbf{Ciclo de floración:} florece con vigor inmediatamente después de las escasas lluvias de invierno.
-    \item \textbf{Condiciones de plantación:} requiere suelos con excelente drenaje y baja humedad edáfica.
-    \item \textbf{Características:} es muy resistente a la degradación del suelo y posee glándulas con aceites esenciales de olor intenso y agradable.
+    \item \textbf{Crecimiento:} forma de crecimiento herbáceo, típica del secano semiárido; se ubica en el grupo de herbáceas y cubresuelos, con alturas que van desde los 0,15 hasta los 0,60 m. Posee glándulas con aceites esenciales de olor intenso y agradable.
+    \item \textbf{Fenología:} florece con vigor inmediatamente después de las escasas lluvias de invierno, aprovechando la humedad temporal del suelo.
+    \item \textbf{Compatibilidad con el sitio:} posee alta resistencia a la degradación del suelo; requiere suelos con excelente drenaje y baja humedad edáfica. Es sumamente resistente a la escasez hídrica extrema, siendo ideal para jardines de bajo mantenimiento en sectores de la Región Metropolitana con restricción hídrica.
 \end{itemize}
+
+\newpage
+
+\section{Complementación entre especies}
+La plantación cercana de estas especies puede organizarse como una asociación coherente, en la que cada grupo cumple una función ecológica complementaria. El objetivo es aprovechar requerimientos similares de agua y suelo, al mismo tiempo que se refuerzan procesos como la polinización, la protección del suelo y la estabilidad del sistema.
+
+\vspace{0.3cm}
+% ---------------------------------------------------------------------------
+% Cuadrícula 2x2 de tarjetas temáticas. Cada tarjeta conserva íntegramente
+% el texto original de su subsección (párrafo introductorio + itemize).
+% ---------------------------------------------------------------------------
+\noindent
+\begin{minipage}[t]{0.487\linewidth}
+\begin{tcolorbox}[
+    colback=white,
+    colframe=ForestGreen,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=2mm,right=2mm,top=1mm,bottom=1mm,
+    title={\layericon\ Estratificación vertical},
+    fonttitle=\bfseries,
+    coltitle=white
+]
+La combinación de árboles como Huingán, Corontillo y Quebracho con arbustos como Malva de cerro, Maravilla de campo y Pingo Pingo, más herbáceas como Ruby (Moradilla), Pata de guanaco y Poquil, permite construir una estratificación vertical diversa.
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Refugio para fauna:} la superposición de capas vegetales ofrece sitios de anidación, alimentación y resguardo para insectos, aves y reptiles.
+    \item \textbf{Microclima:} la diversidad de alturas ayuda a moderar la temperatura del suelo y a generar un ambiente más fresco y protegido.
+\end{itemize}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.487\linewidth}
+\begin{tcolorbox}[
+    colback=white,
+    colframe=ForestGreen,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=2mm,right=2mm,top=1mm,bottom=1mm,
+    title={\rooticon\ Sinergia nutricional y estabilización},
+    fonttitle=\bfseries,
+    coltitle=white
+]
+Las especies seleccionadas no solo conviven, sino que también se potencian entre sí mediante procesos de mejora del suelo y control de erosión.
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Fijación de nitrógeno:} el Quebracho, como especie del género \textit{Senna}, contribuye a aumentar la fertilidad del suelo.
+    \item \textbf{Estabilidad del sustrato:} especies arbustivas como Corontillo y Malva de cerro ayudan a fijar laderas degradadas y protegen a las herbáceas más pequeñas.
+\end{itemize}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.4cm}
+\noindent
+\begin{minipage}[t]{0.487\linewidth}
+\begin{tcolorbox}[
+    colback=white,
+    colframe=ForestGreen,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=2mm,right=2mm,top=1mm,bottom=1mm,
+    title={\shieldicon\ Control biológico de plagas},
+    fonttitle=\bfseries,
+    coltitle=white
+]
+La diversidad vegetal favorece el equilibrio natural del sistema y reduce la dependencia de manejos externos.
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Atracción de polinizadores:} Malva de cerro, Pata de guanaco y Poquil atraen abejas nativas, mariposas y sírfides.
+    \item \textbf{Equilibrio ecológico:} una mayor biodiversidad de insectos benéficos ayuda a mantener bajo control a posibles plagas.
+\end{itemize}
+\end{tcolorbox}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.487\linewidth}
+\begin{tcolorbox}[
+    colback=white,
+    colframe=ForestGreen,
+    boxrule=0.8pt,
+    arc=2mm,
+    left=2mm,right=2mm,top=1mm,bottom=1mm,
+    title={\linkicon\ Compatibilidad agroecológica},
+    fonttitle=\bfseries,
+    coltitle=white
+]
+La mayoría de estas especies se ubica en rangos de adaptación cercanos, lo que facilita su convivencia bajo un régimen de riego compartido.
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Rusticidad compartida:} todas presentan bajos requerimientos hídricos y buena adaptación a condiciones de aridez o semiaridez.
+    \item \textbf{Manejo común:} pueden mantenerse bajo un mismo programa de riego sin generar desequilibrios importantes entre especies.
+\end{itemize}
+\end{tcolorbox}
+\end{minipage}
+
+\vspace{0.5cm}
+\begin{center}
+{\color{AccentGold}\rule{6.5cm}{0.8pt}}\par
+\vspace{0.4cm}
+{\CoverSubtitleFont\color{DeepGreen}
+En conjunto, la plantación mixta permite ahorrar agua y, al mismo tiempo, restituir servicios ecosistémicos clave como la polinización y la formación de suelo vivo.}\par
+\vspace{0.4cm}
+{\color{AccentGold}\rule{6.5cm}{0.8pt}}
+\end{center}
+
+\newpage
 
 \section{Protocolo general de riego}
 Todas las especies de este informe comparten un mismo calendario de riego activo, concentrado entre octubre y abril, con doble frecuencia semanal durante enero y febrero. El volumen de agua varía según el estrato de la especie.
 
 \begin{center}
 \renewcommand{\arraystretch}{1.4}
-\begin{tabularx}{\linewidth}{>{\bfseries\color{ForestGreen}}p{4.6cm} X X}
-\toprule
- & \textbf{Estrato alto} (árboles, arbustos y arborescentes) & \textbf{Estrato bajo} (herbáceas y subarbustos) \\
-\midrule
-Periodo activo & Octubre a abril & Octubre a abril \\
-Frecuencia en verano & Dos veces por semana (enero--febrero) & Dos veces por semana (enero--febrero) \\
-Volumen semanal & $\sim$8 litros por planta & $\sim$4 litros por planta \\
-Método & Riego localizado en la zona de raíces & Aplicar lejos del cuello de la planta para evitar hongos radiculares \\
-\bottomrule
+\begin{tabularx}{\linewidth}{>{\bfseries}l X X}
+\rowcolor{ForestGreen}
+\textcolor{white}{\bfseries Parámetro} & \parbox[t]{\hsize}{\raggedright\textcolor{white}{\bfseries Estrato alto (árboles, arbustos y arborescentes)}} & \parbox[t]{\hsize}{\raggedright\textcolor{white}{\bfseries Estrato bajo (herbáceas y subarbustos)}} \\
+Periodo activo & \parbox[t]{\hsize}{\raggedright Octubre a abril} & \parbox[t]{\hsize}{\raggedright Octubre a abril} \\
+Frecuencia en verano & \parbox[t]{\hsize}{\raggedright Dos veces por semana (enero--febrero)} & \parbox[t]{\hsize}{\raggedright Dos veces por semana (enero--febrero)} \\
+Volumen semanal & \parbox[t]{\hsize}{\raggedright $\sim$8 litros por planta} & \parbox[t]{\hsize}{\raggedright $\sim$4 litros por planta} \\
+Método & \parbox[t]{\hsize}{\raggedright Riego localizado en la zona de raíces} & \parbox[t]{\hsize}{\raggedright Aplicar lejos del cuello de la planta para evitar hongos radiculares} \\
 \end{tabularx}
 \end{center}
-
-\section{Complementación entre especies}
-La plantación cercana de estas especies puede organizarse como una asociación coherente, en la que cada grupo cumple una función ecológica complementaria. El objetivo es aprovechar requerimientos similares de agua y suelo, al mismo tiempo que se refuerzan procesos como la polinización, la protección del suelo y la estabilidad del sistema.
-
-\subsection{Estratificación vertical}
-La combinación de árboles como Huingán, Corontillo y Quebracho con arbustos como Malva de cerro, Maravilla de campo y Pingo Pingo, más herbáceas como Ruby, Pata de guanaco y Poquil, permite construir una estratificación vertical diversa.
-\begin{itemize}[leftmargin=1.2cm]
-    \item \textbf{Refugio para fauna:} la superposición de capas vegetales ofrece sitios de anidación, alimentación y resguardo para insectos, aves y reptiles.
-    \item \textbf{Microclima:} la diversidad de alturas ayuda a moderar la temperatura del suelo y a generar un ambiente más fresco y protegido.
-\end{itemize}
-
-\subsection{Sinergia nutricional y estabilización}
-Las especies seleccionadas no solo conviven, sino que también se potencian entre sí mediante procesos de mejora del suelo y control de erosión.
-\begin{itemize}[leftmargin=1.2cm]
-    \item \textbf{Fijación de nitrógeno:} el Quebracho, como especie del género \textit{Senna}, contribuye a aumentar la fertilidad del suelo.
-    \item \textbf{Estabilidad del sustrato:} especies arbustivas como Corontillo y Malva de cerro ayudan a fijar laderas degradadas y protegen a las herbáceas más pequeñas.
-\end{itemize}
-
-\subsection{Control biológico de plagas}
-La diversidad vegetal favorece el equilibrio natural del sistema y reduce la dependencia de manejos externos.
-\begin{itemize}[leftmargin=1.2cm]
-    \item \textbf{Atracción de polinizadores:} Malva de cerro, Pata de guanaco y Poquil atraen abejas nativas, mariposas y sírfides.
-    \item \textbf{Equilibrio ecológico:} una mayor biodiversidad de insectos benéficos ayuda a mantener bajo control a posibles plagas.
-\end{itemize}
-
-\subsection{Compatibilidad agroecológica}
-La mayoría de estas especies se ubica en categorías CAE 1 y CAE 2, o bien en rangos de adaptación cercanos, lo que facilita su convivencia bajo un régimen de riego compartido.
-\begin{itemize}[leftmargin=1.2cm]
-    \item \textbf{Rusticidad compartida:} todas presentan bajos requerimientos hídricos y buena adaptación a condiciones de aridez o semiaridez.
-    \item \textbf{Manejo común:} pueden mantenerse bajo un mismo programa de riego sin generar desequilibrios importantes entre especies.
-\end{itemize}
-
-En conjunto, la plantación mixta permite ahorrar agua y, al mismo tiempo, restituir servicios ecosistémicos clave como la polinización y la formación de suelo vivo.
-
-\section{Especificaciones generales del espacio}
-\begin{tabularx}{\linewidth}{>{\bfseries\color{ForestGreen}}p{4cm} X}
-Tipo de plantación: & Alta diversidad de estratos y densidad intermedia a alta. \\
-Objetivo principal: & Restauración ecológica y mejora paisajística. \\
-Manejo inicial: & Riego de establecimiento, control de malezas y reposición de fallas. \\
-Mantenimiento: & Monitoreo periódico de crecimiento, sanidad y competencia. \\
-\end{tabularx}
 
 \end{document}
