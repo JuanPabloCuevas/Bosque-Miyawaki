@@ -2,7 +2,9 @@
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
 \usepackage{lmodern}
+\usepackage{tgpagella}
 \usepackage{microtype}
 \usepackage{geometry}
 \usepackage{graphicx}
@@ -13,9 +15,13 @@
 \usepackage{booktabs}
 \usepackage{enumitem}
 \usepackage{tikz}
+\usetikzlibrary{calc}
 \usepackage{tcolorbox}
 \tcbuselibrary{skins,breakable}
 \usepackage{titlesec}
+\usepackage{titletoc}
+% Índice: las subsecciones aparecen solo con su nombre, sin numeración.
+\titlecontents{subsection}[1.5em]{}{}{}{\hspace{0.4em}\titlerule*[0.6pc]{.}\hspace{0.4em}\contentspage}
 \usepackage{fancyhdr}
 \usepackage{hyperref}
 \usepackage{float}
@@ -49,7 +55,7 @@
 % mediante estos comandos, sin alterar la tipografía del resto del informe).
 % ---------------------------------------------------------------------------
 \newcommand{\CoverEyebrowFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{11}{13}\selectfont}
-\newcommand{\CoverTitleFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{29}{34}\selectfont}
+\newcommand{\CoverTitleFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{24}{28}\selectfont}
 \newcommand{\CoverSubtitleFont}{\fontfamily{ptm}\selectfont\itshape\fontsize{13}{17}\selectfont}
 \newcommand{\CoverCreditFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{11}{14}\selectfont}
 \newcommand{\CoverCreditLabelFont}{\fontfamily{ptm}\selectfont\itshape\fontsize{10.5}{13}\selectfont}
@@ -59,6 +65,24 @@
 % espacio o de la comunidad. Mientras no exista, se muestra un recuadro
 % de referencia para que el diseño no se rompa.
 \newcommand{\PortadaImagen}{imagenes/portada.jpg}
+
+% ---------------------------------------------------------------------------
+% \FotoOEspacio{ruta}{ancho}{alto}: inserta la foto si el archivo existe en
+% la carpeta; si todavía no existe, dibuja un recuadro con la ruta esperada.
+% Para agregar una foto basta con guardarla con ese nombre en imagenes/.
+% ---------------------------------------------------------------------------
+\newcommand{\FotoOEspacio}[3]{%
+  \IfFileExists{#1}{%
+    \includegraphics[width=#2,height=#3,keepaspectratio]{#1}%
+  }{%
+    \begin{tikzpicture}
+      \fill[SoftGreen] (0,0) rectangle (#2,#3);
+      \draw[ForestGreen, thick] (0.15,0.15) rectangle ($(#2,#3)-(0.15,0.15)$);
+      \node[align=center, text=DeepGreen, font=\small] at ($0.5*(#2,#3)$)
+        {\textit{Foto pendiente}\\[0.2em]{\footnotesize\texttt{#1}}};
+    \end{tikzpicture}%
+  }%
+}
 
 \pagestyle{fancy}
 \fancyhf{}
@@ -198,21 +222,21 @@ Función en el espacio: & #8
     % -----------------------------------------------------------------
     \begin{tikzpicture}[remember picture,overlay]
         \fill[WarmSand] (current page.south west) rectangle (current page.north east);
-        \fill[ForestGreen] (current page.north west) rectangle ([yshift=-7.4cm]current page.north east);
+        \fill[ForestGreen] (current page.north west) rectangle ([yshift=-4.6cm]current page.north east);
         \fill[ForestGreen] (current page.south west) rectangle ([yshift=2.4cm]current page.south east);
-        \fill[SoftGreen, opacity=0.4] ([xshift=-2.6cm,yshift=-7.4cm]current page.north west) circle (3.6cm);
-        \fill[AccentGold, opacity=0.20] ([xshift=19cm,yshift=-7.4cm]current page.north west) circle (3.2cm);
+        \fill[SoftGreen, opacity=0.4] ([xshift=-2.6cm,yshift=-4.6cm]current page.north west) circle (3.0cm);
+        \fill[AccentGold, opacity=0.20] ([xshift=19cm,yshift=-4.6cm]current page.north west) circle (2.6cm);
         \fill[AccentGold, opacity=0.16] ([xshift=1.5cm,yshift=1.5cm]current page.south west) circle (3.8cm);
-        \draw[AccentGold, line width=1.1pt] ([xshift=4.2cm,yshift=-6.35cm]current page.north west) -- ([xshift=16.8cm,yshift=-6.35cm]current page.north west);
-        \node[anchor=north, text=SoftGreen, font=\CoverEyebrowFont, align=center] at ([yshift=-1.05cm]current page.north) {I N F O R M E \ \ T É C N I C O};
-        \node[anchor=north, text=white, font=\CoverTitleFont, align=center, text width=15.5cm] at ([yshift=-1.95cm]current page.north) {Especies nativas para plantación};
+        \draw[AccentGold, line width=1.1pt] ([xshift=4.2cm,yshift=-3.85cm]current page.north west) -- ([xshift=16.8cm,yshift=-3.85cm]current page.north west);
+        \node[anchor=north, text=SoftGreen, font=\CoverEyebrowFont, align=center] at ([yshift=-0.8cm]current page.north) {I N F O R M E \ \ T É C N I C O};
+        \node[anchor=north, text=white, font=\CoverTitleFont, align=center, text width=16cm] at ([yshift=-1.5cm]current page.north) {Guía de especies nativas del\\ Bosque Miyawaki en Tierra Amigos};
         \node[anchor=south, text=white, font=\CoverFooterFont, align=center] at ([yshift=0.85cm]current page.south) {\textbf{Proyecto} · Bosque Miyawaki};
     \end{tikzpicture}
 
     \begin{center}
-    \vspace*{7.7cm}
-    {\CoverSubtitleFont\color{DeepGreen}
-        Selección visual y fichas de especies\\ para un espacio de restauración}\par
+     \vspace*{2.9cm}
+    % {\CoverSubtitleFont\color{DeepGreen}
+    %     Selección visual y fichas de especies\\ para un espacio de restauración}\par
 
     \vspace{0.9cm}
     % -----------------------------------------------------------------
@@ -223,7 +247,7 @@ Función en el espacio: & #8
     \begin{tikzpicture}
         \IfFileExists{\PortadaImagen}{%
             \node[draw=ForestGreen, line width=1.3pt, inner sep=3.2mm, fill=white] {%
-                \includegraphics[width=7.6cm,height=8.6cm,keepaspectratio]{\PortadaImagen}%
+                \includegraphics[width=12cm,height=15.6cm,keepaspectratio]{\PortadaImagen}%
             };
         }{%
             \fill[SoftGreen] (0,0) rectangle (7.6,8.6);
@@ -245,7 +269,7 @@ Función en el espacio: & #8
 \end{titlepage}
 \hypersetup{pageanchor=true}
 
-\tableofcontents
+{\setlength{\parskip}{0pt}\tableofcontents}
 \newpage
 
 \section{Historia del proyecto}
@@ -258,13 +282,41 @@ Se realizaron alrededor de seis instancias de intervención a lo largo de los me
 
 La primera intervención tuvo lugar el \textbf{5 de julio} con el primer encuentro comunitario en la sede vecinal Parque San Carlos Cordillera. Se contó con la participación de la Fundación Parque Natural Cerro La Ballena para presentar el proyecto a los vecinos y vecinas. Se realizaron juegos de integración y un taller denominado ``El árbol de sueños y piedras'', cuyo propósito fue recoger las expectativas de la comunidad frente al proyecto.
 
+\begin{center}
+\begin{minipage}{10.5cm}\centering
+  \FotoOEspacio{imagenes/historia-1.jpeg}{10.5cm}{7.4cm}\\[0.3em]
+  {\footnotesize\color{TextGray}\textit{Primer encuentro comunitario, 5 de julio.}}
+\end{minipage}
+\end{center}
+
 La segunda instancia se realizó el \textbf{12 de julio} e incluyó el segundo encuentro comunitario, con talleres para adultos y niñeces. En paralelo, se llevó a cabo la primera intervención en terreno mediante la creación de una zanja de infiltración junto a la comunidad. Entre las actividades, destacó un taller enfocado en enseñar a los más jóvenes la importancia del bosque nativo y su cuidado, en el que se les nombró ``Guardianes del bosque'' y crearon maquetas del Bosque Miyawaki.
+
+\begin{center}
+\begin{minipage}{10.5cm}\centering
+  \FotoOEspacio{imagenes/historia-2.jpg}{10.5cm}{7.4cm}\\[0.3em]
+  {\footnotesize\color{TextGray}\textit{Taller ``Guardianes del bosque'', 12 de julio.}}
+\end{minipage}
+\end{center}
 
 La tercera y cuarta instancia se enfocaron en la preparación del terreno, la delimitación de las cercas y la instalación del sistema de riego, jornadas realizadas el \textbf{13 y 29 de julio}. Durante estos días se trabajó en el espacio junto a voluntarios y voluntarias de las distintas agrupaciones, dejando todo listo para la tan esperada reforestación e inauguración.
 
 El \textbf{1 de agosto} se llevó a cabo la gran reforestación de especies nativas junto a una jornada de convivencia e inauguración oficial, que contó con la presencia de dirigenta(s) de la JJVV, la Fundación Parque Natural Cerro La Ballena, la Municipalidad de Puente Alto, voluntarios y, por supuesto, las vecinas y vecinos. La jornada comenzó preparando y pintando las cercas y realizando los hoyos en el terreno. Superada esta etapa, cada asistente tomó una de las 39 herbáceas, arbustos o árboles para poner sus manos en la tierra y dar vida al entorno. El día culminó con la inauguración oficial y una celebración llena de conversación, compartir y alegría por haber concretado uno de los hitos más importantes.
 
+\begin{center}
+\begin{minipage}{10.5cm}\centering
+  \FotoOEspacio{imagenes/historia-3.jpg}{10.5cm}{7.4cm}\\[0.3em]
+  {\footnotesize\color{TextGray}\textit{Reforestación e inauguración, 1 de agosto.}}
+\end{minipage}
+\end{center}
+
 La última etapa consistió en el barnizado final, el cierre de la reforestación y la colocación de carteles educativos, los cuales fueron diseñados a mano por el equipo e instalados en conjunto con la comunidad. Con esto, el trabajo quedó concretado.
+
+\begin{center}
+\begin{minipage}{10.5cm}\centering
+  \FotoOEspacio{imagenes/historia-4.jpg}{10.5cm}{7.4cm}\\[0.3em]
+  {\footnotesize\color{TextGray}\textit{Carteles educativos instalados con la comunidad.}}
+\end{minipage}
+\end{center}
 
 \subsection{Lo que florece hoy}
 Bajo la premisa \textit{\color{ForestGreen}«solo se cuida lo que se ama y solo se ama lo que se conoce»}, esta reforestación quedó inmortalizada en nuestros corazones. Desde este 1 de agosto de 2026, las niñeces podrán visitar el bosque que con sus propias manos crearon, mientras aprenden sobre la historia del ancestral del pingo-pingo, la polinización de nuestras abejas nativas y la resiliencia del corontillo. Vecinos y vecinas podrán pasear por el pasaje peatonal, contemplar el florecer del lugar, respirar el aroma dulce de la vegetación e incluso recolectar hierbas medicinales. Las aves vendrán a alimentarse y buscar refugio; con el tiempo, las ramas de estos árboles serán cuna de vida, tal como hoy las herbáceas lo son para multitud de insectos, coleópteros y polinizadores.
@@ -274,6 +326,7 @@ La regeneración de la tierra y del tejido social no se limita a unos metros cua
 \subsection{Un regalo del corazón}
 Como nos compartió el equipo de delegadas y la directiva de Parque San Carlos Cordillera a través de un cariñoso presente:
 
+\noindent\begin{minipage}{\linewidth}
 \begin{center}
 \color{AccentGold}\rule{4cm}{0.6pt}\\[0.5em]
 {\CoverSubtitleFont\color{DeepGreen}
@@ -283,17 +336,46 @@ Que esas ganas de trabajar y tu entusiasmo se sigan fortaleciendo como la raíz 
 Con tus manos y corazón plantaron vida, sombra y naturaleza».}\\[0.6em]
 \color{AccentGold}\rule{4cm}{0.6pt}
 \end{center}
+\end{minipage}
 
 Nuestros corazones se van contentos y rebosantes por la labor entregada y por el afecto recibido. Continuaremos con el deseo firme de seguir transformando y regenerando el entorno desde la mente, el corazón y las manos, manteniendo siempre en el centro el cuidado de la vida.
 
 \newpage
-\section{Introducción}
-Se seleccionaron plantas nativas y endémicas de bajo requerimiento hídrico, capaces de adaptarse y prosperar en el contexto de escasez hídrica y sequía prolongada que afecta a la Región Metropolitana. Estas especies cumplen un rol ecológico relevante, ya que funcionan como refugio, hábitat y fuente de alimento para la fauna local, especialmente para polinizadores, como abejas nativas y mariposas, además de diversas aves.
+\section{¿Qué es un Bosque Miyawaki?}
+El método Miyawaki lleva el nombre de su creador, Akira Miyawaki, botánico y ecólogo japonés interesado en cómo las especies nativas interactúan entre sí dentro de sus comunidades vegetales. Es una de las técnicas más eficaces para crear rápidamente una cubierta forestal en terrenos degradados por otros usos, como la agricultura o la construcción, y suele destacarse porque sus bosques crecen hasta 10 veces más rápido y resultan hasta 30 veces más densos que una plantación convencional.
 
-Asimismo, algunas de estas especies poseen significados culturales asociados a usos medicinales, comestibles o simbólicos, lo que favorece la educación ambiental y fortalece el sentido de pertenencia de la comunidad con el jardín.
+\begin{center}
+\FotoOEspacio{imagenes/bosque-miyawaki.jpg}{12cm}{7cm}
+\end{center}
 
-La selección se fundamenta en un monitoreo científico desarrollado durante varios meses, en el cual se evaluó positivamente la sobrevivencia de las especies, con valores superiores al 40\%, junto con su productividad y tolerancia al estrés en condiciones urbanas. Además, estas plantas presentan alta resistencia a plagas y una respuesta favorable a manejos agronómicos básicos, como podas de limpieza o de formación.
+\subsection{Principios del método}
+El método se basa en los procesos de regeneración natural del bosque. Cuando cae un árbol grande y se abre un claro, los árboles jóvenes crecen muy rápido para competir por la luz, y la selección natural favorece a los que crecen más. Un bosque Miyawaki reproduce esa situación de forma intencionada a partir de tres pilares:
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Especies nativas:} se plantan especies propias del ecosistema, adaptadas durante milenios a las condiciones locales, lo que aumenta su sobrevivencia y acelera su crecimiento.
+    \item \textbf{Diversidad:} en lugar de monocultivos, vulnerables a plagas y enfermedades, se combinan especies arbóreas, arbustivas y herbáceas que replican la estructura de un bosque maduro y generan interacciones beneficiosas entre ellas.
+    \item \textbf{Alta densidad:} en apenas 100\,m$^2$ pueden convivir más de 300 plantas jóvenes. La competencia por luz y nutrientes acelera su desarrollo, y en 20 a 30 años el bosque alcanza una estructura y un funcionamiento similares a los de un bosque natural que, en condiciones normales, tardaría siglos en formarse.
+\end{itemize}
 
+\subsection{Etapas de una plantación}
+\begin{enumerate}[leftmargin=1.2cm]
+    \item \textbf{Estudio del suelo:} se identifican sus nutrientes, carencias y posibles problemas de compactación.
+    \item \textbf{Selección de especies:} se eligen las especies que se adaptan al clima y al tipo de terreno del lugar.
+    \item \textbf{Mejora del suelo:} se incorpora materia orgánica obtenida en la misma región y se mulle la capa superficial, lo que mejora la retención de agua y la aireación y alimenta a las plantas durante sus dos primeros años. No se usan pesticidas ni productos químicos.
+    \item \textbf{Plantación densa:} las especies se plantan muy juntas y mezcladas entre estratos.
+    \item \textbf{Riego y desmalezado:} durante los primeros años, hasta que el bosque se sostiene por sí mismo.
+\end{enumerate}
+
+\subsection{Beneficios}
+\begin{itemize}[leftmargin=1.2cm]
+    \item \textbf{Biodiversidad:} se ha registrado una mayor biodiversidad en los bosques Miyawaki que en los bosques vecinos, por lo que el método permite crear rápidamente ecosistemas diversos que sirven de hábitat para la fauna.
+    \item \textbf{Clima y agua:} sus árboles crecen rápido y capturan más carbono; además, el bosque regula el microclima local, amortigua las olas de calor y, al retener agua en el suelo, reduce el riesgo de inundaciones y erosión.
+    \item \textbf{Comunidad y educación:} no requiere maquinaria especializada, lo que facilita la participación de vecinos y voluntarios y convierte la reforestación en una actividad accesible, replicable y formativa sobre el cuidado de la naturaleza.
+    \item \textbf{Ciudad y campo:} se ha aplicado con éxito tanto en espacios urbanos reducidos, donde crea pulmones verdes que mejoran la calidad del aire, como en terrenos rurales degradados, donde restaura la fertilidad del suelo.
+\end{itemize}
+
+El método también tiene desafíos: su costo inicial y, sobre todo, la necesidad de un mantenimiento riguroso en las primeras etapas. Por eso este manual reúne los cuidados que el bosque necesita mientras se establece.
+
+\newpage
 \section{Cómo usar esta guía}
 Antes de revisar las fichas, esta sección explica brevemente los símbolos y términos que se repiten a lo largo del documento.
 
@@ -310,14 +392,22 @@ Antes de revisar las fichas, esta sección explica brevemente los símbolos y t�
 \end{tabularx}
 \end{tcolorbox}
 
+% \section{Introducción}
+% Se seleccionaron plantas nativas y endémicas de bajo requerimiento hídrico, capaces de adaptarse y prosperar en el contexto de escasez hídrica y sequía prolongada que afecta a la Región Metropolitana. Estas especies cumplen un rol ecológico relevante, ya que funcionan como refugio, hábitat y fuente de alimento para la fauna local, especialmente para polinizadores, como abejas nativas y mariposas, además de diversas aves.
+
+% Asimismo, algunas de estas especies poseen significados culturales asociados a usos medicinales, comestibles o simbólicos, lo que favorece la educación ambiental y fortalece el sentido de pertenencia de la comunidad con el jardín.
+
+% La selección se fundamenta en un monitoreo científico desarrollado durante varios meses, en el cual se evaluó positivamente la sobrevivencia de las especies, con valores superiores al 40\%, junto con su productividad y tolerancia al estrés en condiciones urbanas. Además, estas plantas presentan alta resistencia a plagas y una respuesta favorable a manejos agronómicos básicos, como podas de limpieza o de formación.
+
+% \newpage
 \section{Resumen comparativo de especies}
 La siguiente tabla permite comparar de un vistazo las doce especies incluidas en este informe antes de revisar cada ficha en detalle.
 
-\footnotesize
-\renewcommand{\arraystretch}{1.35}
+\normalsize
+\renewcommand{\arraystretch}{1.4}
 \setlength{\tabcolsep}{4pt}
 \rowcolors{2}{SoftGreen}{white}
-\begin{longtable}{>{\bfseries}p{2.7cm} p{2.1cm} p{1.7cm} p{2.1cm} p{1.8cm} p{2.6cm}}
+\begin{longtable}{>{\raggedright\arraybackslash\bfseries}p{3.3cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.7cm}}
 \rowcolor{ForestGreen}
 \textcolor{white}{\bfseries Especie} & \textcolor{white}{\bfseries Estrato} & \textcolor{white}{\bfseries Altura} & \textcolor{white}{\bfseries Exposición} & \textcolor{white}{\bfseries Riego} & \textcolor{white}{\bfseries Floración} \\
 \endfirsthead
@@ -337,6 +427,7 @@ Poquil & Herbácea & 0,15--0,60 m & Pleno sol & Bajo & Tras lluvias \\
 \end{longtable}
 \normalsize
 
+\newpage
 \section{Especies arbustivas y arborescentes}
 
 \Needspace{7cm}
@@ -696,18 +787,309 @@ En conjunto, la plantación mixta permite ahorrar agua y, al mismo tiempo, resti
 \newpage
 
 \section{Protocolo general de riego}
-Todas las especies de este informe comparten un mismo calendario de riego activo, concentrado entre octubre y abril, con doble frecuencia semanal durante enero y febrero. El volumen de agua varía según el estrato de la especie.
+% Todas las especies de este informe comparten un mismo calendario de riego activo, concentrado entre octubre y abril, con mayor frecuencia durante enero y febrero. La siguiente tabla lo detalla mes a mes, desde el invierno hasta el fin del otoño. Los volúmenes son por planta y por cada riego: el estrato alto agrupa a Corontillo, Huingán y Quebracho, y el estrato bajo al resto de las especies. La Maravilla de campo recibe el volumen de uno u otro estrato según su tamaño (4 a 8 L semanales, como indica su ficha).
+
+% El agua se aplica de forma localizada en la zona de raíces, lejos del cuello de cada planta para evitar hongos. Antes de cada riego conviene revisar la humedad del suelo a unos 10\,cm de profundidad (con el dedo, una calicata pequeña o un sensor): si está húmedo, el riego se pospone.
+
+{\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\rowcolors{2}{SoftGreen}{white}
+\begin{longtable}{>{\raggedright\arraybackslash\bfseries}p{2.3cm}
+                  >{\raggedright\arraybackslash}p{3.0cm}
+                  >{\centering\arraybackslash}p{1.6cm}
+                  >{\centering\arraybackslash}p{1.6cm}
+                  >{\centering\arraybackslash}p{1.7cm}
+                  >{\raggedright\arraybackslash}p{4.7cm}}
+\rowcolor{ForestGreen}
+\textcolor{white}{Periodo} &
+\textcolor{white}{\bfseries Frecuencia} &
+\textcolor{white}{\bfseries Estrato alto\newline (L/riego)} &
+\textcolor{white}{\bfseries Estrato bajo\newline (L/riego)} &
+\textcolor{white}{\bfseries Horario} &
+\textcolor{white}{\bfseries Indicaciones clave} \\
+\endfirsthead
+\rowcolor{ForestGreen}
+\textcolor{white}{Periodo} &
+\textcolor{white}{\bfseries Frecuencia} &
+\textcolor{white}{\bfseries Estrato alto\newline (L/riego)} &
+\textcolor{white}{\bfseries Estrato bajo\newline (L/riego)} &
+\textcolor{white}{\bfseries Horario} &
+\textcolor{white}{\bfseries Indicaciones clave} \\
+\endhead
+Invierno\newline{\normalfont jun.--ago.} &
+Sin riego programado. Riego de apoyo solo si pasan 3 semanas sin lluvia y el suelo está seco. &
+4 L (apoyo) & 2 L (apoyo) & 10:00--13:00 &
+No regar con pronóstico de helada ni al atardecer. Mirabilis ovata está en latencia: no regarla. Proteger el Quebracho de las heladas. \\
+Primavera temprana\newline{\normalfont septiembre} &
+Sin riego programado; apoyo como en invierno si no llueve en 2 semanas. &
+4 L (apoyo) & 2 L (apoyo) & 08:00--10:00 &
+Revisar y limpiar los goteros antes de reactivar el sistema. Reponer mulch (5--10\,cm), dejando libre una taza al pie de cada planta. \\
+Primavera\newline{\normalfont oct.--nov.} &
+1 riego por semana. En la primera semana de octubre, 2 riegos para rehumedecer los primeros 30\,cm de suelo. &
+8 L & 4 L & 06:00--08:00 &
+Inicio del periodo activo. Posponer el riego de la semana si llueven más de 10\,mm. \\
+Inicio del verano\newline{\normalfont diciembre} &
+1 riego por semana; pasar a 2 si hay 3 o más días seguidos sobre 32\,\textdegree C. &
+8 L & 4 L & 06:00--07:00 &
+No regar entre las 11:00 y las 18:00. Revisar las plantas al amanecer: si amanecen marchitas, les falta agua. \\
+Pleno verano\newline{\normalfont ene.--feb.} &
+2 riegos por semana (en el programador: cada 3 días). &
+4 L\newline(8 L/sem.) & 2 L\newline(4 L/sem.) & 06:00--07:00 &
+No mojar el follaje de Ruby. Si las plantas amanecen marchitas, sumar un tercer riego. La Maravilla de campo seca sus hojas en verano: es normal, no aumentar el riego. Pata de guanaco y Mirabilis ovata no necesitan aporte extra. \\
+Otoño temprano\newline{\normalfont marzo} &
+Volver a 1 riego por semana. &
+8 L & 4 L & 07:00--09:00 &
+Mantener mientras sigan las máximas altas. Revisar el mulch y completarlo si la capa baja de 5\,cm. \\
+Otoño\newline{\normalfont abril} &
+1 riego por semana, con volumen reducido. &
+6 L & 3 L & 08:00--10:00 &
+Reducción gradual para preparar a las plantas para el invierno. Suspender el riego de la semana si llueven más de 10\,mm. \\
+Fin del otoño\newline{\normalfont mayo} &
+Suspender el riego programado con las primeras lluvias y pasar al régimen de invierno. &
+-- & -- & -- &
+Si mayo viene seco, aplicar riego de apoyo con los mismos criterios del invierno. El Poquil y las herbáceas rebrotan con las lluvias. \\
+\end{longtable}
+}
+
+{\footnotesize\color{TextGray} Elaboración propia a partir del calendario de este informe y de la recomendación de riego por goteo de la \textit{Guía de Jardines Eficientes} (UCEN), que propone no regar en invierno ni en días de lluvia, aumentar la frecuencia en verano y regar temprano en la mañana.\par}
+
+\newpage
+
+\section{Uso del programador de riego}
+El riego del bosque se automatiza con un programador digital RainPoint de una zona (modelo ITV105), que se atornilla a la llave y abre o cierra el paso de agua hacia la línea de goteo según el programa que se le indique. Como hay un solo programador, los dos estratos reciben agua durante el mismo tiempo; la diferencia de volumen la dan los goteros: \textbf{4 L/h} en Corontillo, Huingán y Quebracho, y \textbf{2 L/h} en las especies del estrato bajo. Así, un riego de 2 horas entrega 8 L al estrato alto y 4 L al bajo, tal como indica el protocolo de la sección anterior.
 
 \begin{center}
-\renewcommand{\arraystretch}{1.4}
-\begin{tabularx}{\linewidth}{>{\bfseries}l X X}
+\small
+\renewcommand{\arraystretch}{1.3}
+\rowcolors{2}{SoftGreen}{white}
+\begin{tabular}{>{\bfseries}p{4.2cm} p{9.6cm}}
 \rowcolor{ForestGreen}
-\textcolor{white}{\bfseries Parámetro} & \parbox[t]{\hsize}{\raggedright\textcolor{white}{\bfseries Estrato alto (árboles, arbustos y arborescentes)}} & \parbox[t]{\hsize}{\raggedright\textcolor{white}{\bfseries Estrato bajo (herbáceas y subarbustos)}} \\
-Periodo activo & \parbox[t]{\hsize}{\raggedright Octubre a abril} & \parbox[t]{\hsize}{\raggedright Octubre a abril} \\
-Frecuencia en verano & \parbox[t]{\hsize}{\raggedright Dos veces por semana (enero--febrero)} & \parbox[t]{\hsize}{\raggedright Dos veces por semana (enero--febrero)} \\
-Volumen semanal & \parbox[t]{\hsize}{\raggedright $\sim$8 litros por planta} & \parbox[t]{\hsize}{\raggedright $\sim$4 litros por planta} \\
-Método & \parbox[t]{\hsize}{\raggedright Riego localizado en la zona de raíces} & \parbox[t]{\hsize}{\raggedright Aplicar lejos del cuello de la planta para evitar hongos radiculares} \\
-\end{tabularx}
+\textcolor{white}{Característica} & \textcolor{white}{\bfseries Valor} \\
+Duración de cada riego & 1 minuto a 3 horas 59 minutos \\
+Frecuencia & Cada 1 a 12 horas, o cada 1 a 7 días (no permite elegir días de la semana) \\
+Retraso por lluvia & 24, 48 o 72 horas, sin borrar el programa \\
+Riego manual & Independiente del programa, sin borrarlo \\
+Presión de trabajo & 0,5 a 8 bar \\
+Temperatura de uso & 3 a 50\,\textdegree C \\
+Conexión & Entrada 3/4" (incluye adaptador a 1"); salida 3/4" \\
+Alimentación & 2 pilas alcalinas nuevas (AA o AAA según la versión: revisar el compartimento) \\
+\end{tabular}
 \end{center}
+
+\subsection{Componentes}
+El programador se maneja con un dial giratorio y tres botones. Cada posición del dial corresponde a un paso de la programación; los botones sirven para ajustar valores y para las funciones adicionales.
+
+\begin{center}
+\begin{tikzpicture}[font=\sffamily\scriptsize]
+  \def\R{2.7}
+  % sectores del dial (sentido horario desde arriba)
+  \foreach \a/\col in {90/DeepGreen, 30/ForestGreen, -30/DeepGreen, -90/ForestGreen, -150/AccentGold, 150/TextGray}{
+    \fill[\col] (0,0) -- (\a+30:\R) arc (\a+30:\a-30:\R) -- cycle;
+  }
+  \foreach \a in {120,60,0,-60,-120,180}{
+    \draw[white, line width=1.2pt] (0,0) -- (\a:\R);
+  }
+  \foreach \a/\lab/\es in {90/SET CLOCK/Hora actual, 30/START TIME/Hora de inicio, -30/HOW LONG/Duración, -90/HOW OFTEN/Frecuencia, -150/ON/Automático, 150/OFF/Apagado}{
+    \node[text=white, align=center, font=\sffamily\tiny] at (\a:1.7) {\textbf{\lab}\\[-1pt]\es};
+  }
+  \fill[white] (0,0) circle (0.42);
+  \node[text=DeepGreen, align=center, font=\sffamily\tiny\bfseries] at (0,0) {DIAL};
+  \draw[->, thick, DeepGreen] (95:3.0) arc (95:40:3.0);
+  \node[DeepGreen, font=\sffamily\tiny, align=center] at (64:3.45) {girar para\\guardar};
+  % botones
+  \begin{scope}[xshift=3.6cm]
+    \foreach \y/\b/\d in {1.3/{OK / MANUAL}/{Confirma valores. En ON, mantener 3~a~5\,s: riego manual}, 0/{DELAY / $+$}/{Sube valores. En ON, mantener 3~a~5\,s: retraso por lluvia}, -1.3/{$-$}/{Baja valores}}{
+      \node[draw=ForestGreen, fill=SoftGreen, rounded corners=3pt, minimum width=2.5cm, minimum height=0.7cm, font=\sffamily\scriptsize\bfseries, text=DeepGreen] at (1.05,\y) {\b};
+      \node[anchor=west, text width=5.2cm, text=TextGray] at (2.3,\y) {\d};
+    }
+  \end{scope}
+\end{tikzpicture}
+
+{\footnotesize\color{TextGray} Esquema referencial del dial y los botones; los rótulos del equipo están en inglés.\par}
+\end{center}
+
+\subsection{Instalación}
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Cerrar la llave y verificar que el filtro de malla esté puesto en la entrada del programador, en posición horizontal.
+  \item Instalar las pilas y presionar firmemente la tapa para que quede sellada.
+  \item Envolver la rosca de la llave con cinta teflón y atornillar el programador \textbf{solo a mano}, sin herramientas, con la pantalla lo más vertical posible para que no se acumule agua de lluvia sobre ella.
+  \item Envolver con teflón la rosca de salida y conectar la línea en este orden: programador $\rightarrow$ filtro de la línea $\rightarrow$ regulador de presión $\rightarrow$ cañería de goteo.
+  \item Activar el programador (sección \ref{sec:activacion}) y programarlo antes de abrir la llave.
+  \item Abrir la llave por completo y dejarla abierta: desde ese momento quien abre y cierra el agua es el programador.
+\end{enumerate}
+
+Se recomienda ubicarlo en un lugar resguardado del sol directo y de golpes, ya que la pantalla puede dejar de verse con sol intenso.
+
+\subsection{Activación antes del primer uso}\label{sec:activacion}
+La válvula interna puede quedar trabada después del transporte o de un tiempo sin uso. Por eso, antes del primer uso y cada vez que se reinstale tras el invierno:
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Con la llave cerrada, girar el dial a \textbf{ON}.
+  \item Mantener presionado \textbf{MANUAL} 3 a 5 segundos y, cuando la pantalla parpadee, presionar \textbf{OK}.
+  \item Esperar el ``clic'' de la válvula (unos 5 segundos) y girar el dial a \textbf{OFF}.
+  \item Repetir los pasos 1 a 3 entre 3 y 5 veces.
+  \item Prueba final: abrir un poco la llave y repetir los pasos 1 a 3. El agua debe salir al iniciar y cortarse al pasar a OFF.
+\end{enumerate}
+
+\subsection{Cálculo del tiempo de riego}
+El programador mide tiempo, no litros, por lo que la duración se calcula a partir del caudal real de los goteros:
+\[
+\mbox{Duración (min)} = \frac{\mbox{Litros por riego}}{\mbox{Caudal del gotero (L/h)}} \times 60
+\]
+Con goteros de 4 L/h y 2 L/h, un riego de 2 horas entrega 8 L y 4 L respectivamente. Conviene comprobar el caudal real una vez instalada la línea: poner un vaso medidor bajo un gotero de cada tipo, hacer un riego manual de 15 minutos y multiplicar lo recogido por 4. Un gotero de 4 L/h debe juntar cerca de 1 L, y uno de 2 L/h cerca de 0,5 L. Si se mantienen goteros regulables en el estrato bajo, este mismo método sirve para dejarlos calibrados en 2 L/h; aun así, los goteros de caudal fijo son preferibles porque no se desajustan con el uso.
+
+\subsection{Programación paso a paso}
+Cada paso se ajusta con los botones $+$ y $-$; \textbf{OK} solo alterna entre horas y minutos.
+
+\begin{tcolorbox}[colback=WarmSand, colframe=AccentGold, arc=2mm, boxrule=0.6pt, left=3mm, right=3mm, top=2mm, bottom=2mm]
+\textbf{Importante:} para guardar cada paso hay que \textbf{girar el dial} a la posición siguiente. Si se presiona OK al terminar, el programador vuelve al valor anterior y el cambio se pierde.
+\end{tcolorbox}
+
+\begin{enumerate}[leftmargin=1.2cm]
+  \item \textbf{SET CLOCK:} ajustar la hora actual (formato de 24 horas).
+  \item \textbf{START TIME:} ajustar la hora de inicio del riego.
+  \item \textbf{HOW LONG:} ajustar la duración según la tabla de la temporada.
+  \item \textbf{HOW OFTEN:} ajustar la frecuencia (por ejemplo, cada 7 días).
+  \item \textbf{ON:} la pantalla muestra la hora actual y la hora del próximo riego. Verificar que ese próximo riego sea el esperado antes de dejar el equipo.
+\end{enumerate}
+
+\subsection{Programa por temporada}
+La siguiente tabla traduce el calendario de la sección anterior a los valores que se ingresan en el programador, considerando goteros de 4 L/h (estrato alto) y 2 L/h (estrato bajo). Como el equipo no permite elegir días de la semana, los dos riegos semanales de enero y febrero se programan cada 3 días, ajustando la duración para mantener el volumen semanal.
+
+{\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\rowcolors{2}{SoftGreen}{white}
+\begin{longtable}{>{\raggedright\arraybackslash\bfseries}p{2.2cm}
+                  >{\centering\arraybackslash}p{1.3cm}
+                  >{\centering\arraybackslash}p{1.3cm}
+                  >{\centering\arraybackslash}p{1.6cm}
+                  >{\centering\arraybackslash}p{1.6cm}
+                  >{\centering\arraybackslash}p{2.0cm}
+                  >{\raggedright\arraybackslash}p{4.1cm}}
+\rowcolor{ForestGreen}
+\textcolor{white}{Periodo} &
+\textcolor{white}{\bfseries Dial} &
+\textcolor{white}{\bfseries START TIME} &
+\textcolor{white}{\bfseries HOW LONG} &
+\textcolor{white}{\bfseries HOW OFTEN} &
+\textcolor{white}{\bfseries L/semana\newline (alto / bajo)} &
+\textcolor{white}{\bfseries Observaciones} \\
+\endfirsthead
+\rowcolor{ForestGreen}
+\textcolor{white}{Periodo} &
+\textcolor{white}{\bfseries Dial} &
+\textcolor{white}{\bfseries START TIME} &
+\textcolor{white}{\bfseries HOW LONG} &
+\textcolor{white}{\bfseries HOW OFTEN} &
+\textcolor{white}{\bfseries L/semana\newline (alto / bajo)} &
+\textcolor{white}{\bfseries Observaciones} \\
+\endhead
+Invierno\newline{\normalfont jun.--ago.} & Retirado & -- & -- & -- & -- &
+Equipo guardado (sección \ref{sec:invierno}). Riego de apoyo directo desde la llave: 1 hora (4 L / 2 L). \\
+Primavera temprana\newline{\normalfont septiembre} & OFF & -- & -- & -- & -- &
+Reinstalar, cambiar pilas y activar. Para un riego de apoyo: girar a ON, hacer un riego manual de 60 min y volver a OFF. \\
+Primavera\newline{\normalfont oct.--nov.} & ON & 06:00 & 2 h 00 min & 7 días & 8 / 4 &
+En la primera semana de octubre, sumar un riego manual de 120 min a mitad de semana. \\
+Inicio del verano\newline{\normalfont diciembre} & ON & 05:00 & 2 h 00 min & 7 días & 8 / 4 &
+Con 3 o más días sobre 32\,\textdegree C, pasar al programa de enero. \\
+Pleno verano\newline{\normalfont ene.--feb.} & ON & 06:00 & 0 h 50 min & 3 días & 7,8 / 3,9 &
+Si las plantas amanecen marchitas, cambiar a cada 2 días (11,7 / 5,8 L por semana). \\
+Otoño temprano\newline{\normalfont marzo} & ON & 07:00 & 2 h 00 min & 7 días & 8 / 4 &
+Volver al riego semanal. \\
+Otoño\newline{\normalfont abril} & ON & 08:00 & 1 h 30 min & 7 días & 6 / 3 &
+Reducción previa al invierno. \\
+Fin del otoño\newline{\normalfont mayo} & OFF & -- & -- & -- & -- &
+Pasar a OFF con las primeras lluvias. Si mayo viene seco, riego manual de 60 min (girando a ON y volviendo a OFF). Retirar ante el primer pronóstico de helada. \\
+\end{longtable}
+}
+
+Cada vez que se cambie la frecuencia o la duración, se debe volver a girar el dial a \textbf{ON} y revisar en la pantalla la hora del próximo riego.
+
+\subsection{Qué hacer cuando llueve}
+El retraso por lluvia salta todos los riegos programados durante 24, 48 o 72 horas y luego retoma el programa sin modificarlo. Los riegos saltados no se recuperan después: simplemente no ocurren.
+
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Con el dial en \textbf{ON}, mantener presionado \textbf{DELAY} entre 3 y 5 segundos.
+  \item Elegir 24H, 48H o 72H con $+$ o $-$.
+  \item Presionar \textbf{OK} para activarlo. Si no se presiona OK, la función se cancela sola a los pocos segundos.
+  \item Para anularlo antes de tiempo, mantener presionado \textbf{DELAY} otra vez entre 3 y 5 segundos.
+\end{enumerate}
+
+Criterios de uso:
+\begin{itemize}[leftmargin=1.2cm]
+  \item \textbf{Lluvia de más de 10\,mm y riego programado dentro de los próximos 3 días:} activar 72H.
+  \item \textbf{Riego programado más adelante:} no hacer nada de inmediato. El día anterior al riego, revisar la humedad del suelo a 10\,cm; si sigue húmedo, activar 24H para saltar ese riego.
+  \item \textbf{Varios días de lluvia seguidos:} volver a activar el retraso al terminar el anterior, o pasar el dial a \textbf{OFF} y volver a \textbf{ON} cuando el suelo se haya secado. En OFF el programa queda guardado.
+  \item \textbf{Lluvia débil (menos de 10\,mm):} no usar el retraso; en suelos secos una lluvia así casi no penetra.
+\end{itemize}
+
+\subsection{Riego manual}
+Permite regar fuera del programa sin borrarlo. Sirve para el riego de arranque de octubre, los riegos de apoyo y para medir el caudal de los goteros.
+\begin{enumerate}[leftmargin=1.2cm]
+  \item Con el dial en \textbf{ON}, mantener presionado \textbf{MANUAL} entre 3 y 5 segundos.
+  \item Ajustar la duración con $+$ o $-$ (por defecto son 10 minutos).
+  \item Presionar \textbf{OK} para comenzar.
+  \item Para detenerlo antes, mantener presionado \textbf{MANUAL} entre 3 y 5 segundos, o girar el dial a OFF y luego de vuelta a \textbf{ON}.
+\end{enumerate}
+
+\subsection{Cuidado en invierno}\label{sec:invierno}
+El fabricante indica no usar el programador bajo 3\,\textdegree C, porque el agua que queda en su interior puede congelarse y dañarlo. En Santiago las noches de invierno bajan con frecuencia de esa temperatura, y en esa época no hay riego programado, por lo que se recomienda:
+\begin{itemize}[leftmargin=1.2cm]
+  \item Retirar el programador al cerrar la temporada (fines de mayo o ante la primera helada), sacarle las pilas, limpiar el filtro y guardarlo bajo techo.
+  \item Durante el invierno, hacer los riegos de apoyo conectando la línea directamente a la llave y cerrándola al cumplir el tiempo.
+  \item A mediados de septiembre, reinstalarlo con pilas nuevas, activarlo y programarlo antes del inicio del periodo activo en octubre.
+\end{itemize}
+
+\subsection{Mantenimiento}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.3}
+\rowcolors{2}{SoftGreen}{white}
+\begin{tabular}{>{\bfseries}p{3.4cm} p{10.4cm}}
+\rowcolor{ForestGreen}
+\textcolor{white}{Frecuencia} & \textcolor{white}{\bfseries Tarea} \\
+Cada semana (oct.--abr.) & Revisar la pantalla: indicador de pilas, hora actual y próximo riego. Con pilas bajas la válvula se cierra sola y el bosque queda sin riego. \\
+Cada mes (dic.--feb.) & Revisar si hay fugas en las uniones y limpiar el filtro de entrada con agua corriente. \\
+Cada temporada & Cambiar las 2 pilas por alcalinas nuevas, sin mezclar con usadas ni usar recargables. Medir el caudal de los goteros. \\
+Al guardarlo & Sacar las pilas, limpiar el filtro y revisar que el conducto interno no esté obstruido. \\
+\end{tabular}
+\end{center}
+
+\subsection{Solución de problemas}
+{\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{4pt}
+\rowcolors{2}{SoftGreen}{white}
+\begin{longtable}{>{\raggedright\arraybackslash\bfseries}p{3.6cm} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{6.0cm}}
+\rowcolor{ForestGreen}
+\textcolor{white}{Problema} & \textcolor{white}{\bfseries Causa probable} & \textcolor{white}{\bfseries Solución} \\
+\endfirsthead
+\rowcolor{ForestGreen}
+\textcolor{white}{Problema} & \textcolor{white}{\bfseries Causa probable} & \textcolor{white}{\bfseries Solución} \\
+\endhead
+El agua no sale o no se corta & Válvula trabada por falta de uso & Repetir la activación (sección \ref{sec:activacion}). \\
+No se guardó un cambio & Se presionó OK al terminar el paso & Repetir el paso y girar el dial para guardar. \\
+El riego manual o el retraso por lluvia no funcionan & No se confirmó con OK & Repetir y presionar OK después de elegir el tiempo. \\
+La pantalla no muestra nada & Pilas agotadas o sol directo & Cambiar las pilas; dar sombra al equipo. \\
+Sale poca agua & Filtro tapado o equipo mal atornillado & Limpiar el filtro; revisar que la rosca no esté cruzada. \\
+Fuga en la entrada & Filtro mal puesto o falta teflón & Poner el filtro horizontal y agregar teflón. \\
+Las pilas duran poco & Pilas usadas, de carbón o recargables & Usar 2 pilas alcalinas nuevas. \\
+\end{longtable}
+}
+
+\newpage
+\section*{Referencias}
+\addcontentsline{toc}{section}{Referencias}
+\urlstyle{same}
+% Formato APA 7, en orden alfabético. Para agregar una fuente, copia un
+% \item y reemplaza sus datos.
+\begin{list}{}{\setlength{\leftmargin}{1.27cm}\setlength{\itemindent}{-1.27cm}\setlength{\itemsep}{0.6em}\setlength{\parsep}{0pt}}
+\raggedright
+\item Bosques Miyawaki en Chile. (2022, 3 de mayo). \textit{Método de reforestación Miyawaki}. \url{https://www.miyawaki.cl/metodo-de-reforestacion-miyawaki/}
+\item Chandia-Jaure, R., Cataldo-Cunich, A., Fernández Cano, F., Figueroa Ortiz, J. y Godoy-Donoso, D. (2025). \textit{Refugios biourbanos: Guía para evaluar la efectividad de soluciones basadas en la naturaleza en un barrio}. Ediciones Universidad Tecnológica Metropolitana.
+\item Fernández, F., Chiang, L. y Figueroa, J. (Eds.). (2025). \textit{Guía de recomendaciones para jardines eficientes en el espacio público en la Región Metropolitana}. Universidad Central de Chile.
+\item RainPoint. (s.f.). \textit{ITV105 mini digital sprinkler timer: User manual} [Manual de usuario].
+\end{list}
 
 \end{document}
