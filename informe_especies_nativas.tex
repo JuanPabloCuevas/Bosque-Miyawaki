@@ -1,4 +1,4 @@
-\documentclass[11pt,a4paper]{article}
+\documentclass[11pt,b5paper]{article}
 
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
@@ -25,14 +25,18 @@
 \usepackage{fancyhdr}
 \usepackage{hyperref}
 \usepackage{float}
-\newcommand{\Needspace}[1]{}
+\usepackage{needspace}
 
+% Encuadernación con anillos: los 2,2 cm laterales dejan libre la zona de
+% perforación en ambos bordes, tanto si se imprime a una como a dos caras.
 \geometry{margin=2.2cm}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{0.75em}
 \setlength{\headheight}{24pt}
 \emergencystretch=2em
 \hfuzz=6pt
+\clubpenalty=10000
+\widowpenalty=10000
 
 \definecolor{ForestGreen}{HTML}{2E6F40}
 \definecolor{DeepGreen}{HTML}{1F4D2B}
@@ -54,17 +58,48 @@
 % en esta instalación de TeX Live/psnfss; se usa solo en la carátula
 % mediante estos comandos, sin alterar la tipografía del resto del informe).
 % ---------------------------------------------------------------------------
-\newcommand{\CoverEyebrowFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{11}{13}\selectfont}
-\newcommand{\CoverTitleFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{24}{28}\selectfont}
+\newcommand{\CoverEyebrowFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{9.5}{11.5}\selectfont}
+\newcommand{\CoverTitleFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{20}{24}\selectfont}
 \newcommand{\CoverSubtitleFont}{\fontfamily{ptm}\selectfont\itshape\fontsize{13}{17}\selectfont}
-\newcommand{\CoverCreditFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{11}{14}\selectfont}
-\newcommand{\CoverCreditLabelFont}{\fontfamily{ptm}\selectfont\itshape\fontsize{10.5}{13}\selectfont}
-\newcommand{\CoverFooterFont}{\fontfamily{ptm}\selectfont\fontsize{11}{13}\selectfont}
+\newcommand{\CoverCreditFont}{\fontfamily{ptm}\selectfont\bfseries\fontsize{9.5}{12}\selectfont}
+\newcommand{\CoverCreditLabelFont}{\fontfamily{ptm}\selectfont\itshape\fontsize{9}{11}\selectfont}
+\newcommand{\CoverFooterFont}{\fontfamily{ptm}\selectfont\fontsize{10}{12}\selectfont}
 
 % Ruta de la imagen de portada: reemplázala por la foto definitiva del
 % espacio o de la comunidad. Mientras no exista, se muestra un recuadro
 % de referencia para que el diseño no se rompa.
 \newcommand{\PortadaImagen}{imagenes/portada.jpg}
+
+% ---------------------------------------------------------------------------
+% Sangrado de portada y contraportada: solo esas dos páginas miden 182 x 256 mm
+% (B5 + 3 mm por lado); el interior queda en B5 exacto. TrimBox y BleedBox
+% (en puntos PostScript) le indican a la imprenta dónde va el corte. El origen
+% se desplaza 3 mm para que el contenido conserve su lugar respecto del corte.
+% Dentro de la página, \MarcarCorte crea el nodo "corte" con el tamaño final:
+% los fondos se dibujan hasta "current page" y los textos se ubican con "corte".
+% ---------------------------------------------------------------------------
+\newcommand{\ActivarSangrado}{%
+  \setlength{\paperwidth}{182mm}%
+  \setlength{\paperheight}{256mm}%
+  \setlength{\pdfpagewidth}{182mm}%
+  \setlength{\pdfpageheight}{256mm}%
+  \setlength{\pdfhorigin}{\dimexpr 1in+3mm\relax}%
+  \setlength{\pdfvorigin}{\dimexpr 1in+3mm\relax}%
+  \pdfpageattr{/TrimBox [8.504 8.504 507.402 717.165] /BleedBox [0 0 515.905 725.669]}%
+}
+\newcommand{\DesactivarSangrado}{%
+  \setlength{\paperwidth}{176mm}%
+  \setlength{\paperheight}{250mm}%
+  \setlength{\pdfpagewidth}{176mm}%
+  \setlength{\pdfpageheight}{250mm}%
+  \setlength{\pdfhorigin}{1in}%
+  \setlength{\pdfvorigin}{1in}%
+  \pdfpageattr{}%
+}
+\newcommand{\MarcarCorte}{%
+  \node[inner sep=0pt, outer sep=0pt, minimum width=176mm, minimum height=250mm]
+    (corte) at (current page.center) {};%
+}
 
 % ---------------------------------------------------------------------------
 % \FotoOEspacio{ruta}{ancho}{alto}: inserta la foto si el archivo existe en
@@ -182,23 +217,27 @@
     fonttitle=\bfseries,
     coltitle=white
 ]
-\begin{minipage}[t]{0.34\textwidth}
+\begin{minipage}[t]{0.32\textwidth}
 \vspace{0pt}
     \centering
     \IfFileExists{#2}{%
-        \includegraphics[width=\linewidth,height=5.5cm,keepaspectratio]{#2}%
+        \includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{#2}%
     }{%
         \begin{tikzpicture}
-            \fill[SoftGreen] (0,0) rectangle (5.5,5.5);
-            \draw[ForestGreen, thick] (0.4,0.4) rectangle (5.1,5.1);
-            \node[align=center, text=DeepGreen] at (2.75,2.75) {Imagen de la especie\\\small (#2)};
+            \fill[SoftGreen] (0,0) rectangle (4.0,4.6);
+            \draw[ForestGreen, thick] (0.3,0.3) rectangle (3.7,4.3);
+            \node[align=center, text=DeepGreen, text width=3.2cm, font=\small] at (2.0,2.3) {Imagen de la especie\\\footnotesize (#2)};
         \end{tikzpicture}%
     }
 \end{minipage}
 \hfill
-\begin{minipage}[t]{0.62\textwidth}
+\begin{minipage}[t]{0.64\textwidth}
 \vspace{0pt}
+\small
 \renewcommand{\arraystretch}{1.25}
+% Sombreado propio de la ficha (filas pares), para que todas las fichas
+% se vean iguales sin depender de las tablas anteriores del documento.
+\rowcolors{1}{white}{SoftGreen}
 \begin{tabularx}{\linewidth}{>{\bfseries\color{ForestGreen}}l >{\raggedright\arraybackslash}X}
 Nombre común: & #3 \\
 Nombre científico: & \textit{#4} \\
@@ -214,6 +253,7 @@ Función en el espacio: & #8
 \begin{document}
 
 \hypersetup{pageanchor=false}
+\ActivarSangrado
 \begin{titlepage}
     % -----------------------------------------------------------------
     % Fondo decorativo: franja superior e inferior en verde, con acentos
@@ -221,24 +261,25 @@ Función en el espacio: & #8
     % clara, nunca a caballo entre ambos, para que se lea con contraste.
     % -----------------------------------------------------------------
     \begin{tikzpicture}[remember picture,overlay]
+        \MarcarCorte
         \fill[WarmSand] (current page.south west) rectangle (current page.north east);
-        \fill[ForestGreen] (current page.north west) rectangle ([yshift=-4.6cm]current page.north east);
-        \fill[ForestGreen] (current page.south west) rectangle ([yshift=2.4cm]current page.south east);
-        \fill[SoftGreen, opacity=0.4] ([xshift=-2.6cm,yshift=-4.6cm]current page.north west) circle (3.0cm);
-        \fill[AccentGold, opacity=0.20] ([xshift=19cm,yshift=-4.6cm]current page.north west) circle (2.6cm);
-        \fill[AccentGold, opacity=0.16] ([xshift=1.5cm,yshift=1.5cm]current page.south west) circle (3.8cm);
-        \draw[AccentGold, line width=1.1pt] ([xshift=4.2cm,yshift=-3.85cm]current page.north west) -- ([xshift=16.8cm,yshift=-3.85cm]current page.north west);
-        \node[anchor=north, text=SoftGreen, font=\CoverEyebrowFont, align=center] at ([yshift=-0.8cm]current page.north) {I N F O R M E \ \ T É C N I C O};
-        \node[anchor=north, text=white, font=\CoverTitleFont, align=center, text width=16cm] at ([yshift=-1.5cm]current page.north) {Guía de especies nativas del\\ Bosque Miyawaki en Tierra Amigos};
-        \node[anchor=south, text=white, font=\CoverFooterFont, align=center] at ([yshift=0.85cm]current page.south) {\textbf{Proyecto} · Bosque Miyawaki};
+        \fill[ForestGreen] (current page.north west) rectangle ([yshift=-4.2cm]current page.north east);
+        \fill[ForestGreen] (current page.south west) rectangle ([yshift=2.3cm]current page.south east);
+        \fill[SoftGreen, opacity=0.4] ([xshift=-2.2cm,yshift=-3.9cm]corte.north west) circle (2.5cm);
+        \fill[AccentGold, opacity=0.20] ([xshift=16cm,yshift=-3.9cm]corte.north west) circle (2.2cm);
+        \fill[AccentGold, opacity=0.16] ([xshift=1.25cm,yshift=1.25cm]corte.south west) circle (3.2cm);
+        \draw[AccentGold, line width=1.1pt] ([xshift=3.5cm,yshift=-3.25cm]corte.north west) -- ([xshift=14.1cm,yshift=-3.25cm]corte.north west);
+        \node[anchor=north, text=SoftGreen, font=\CoverEyebrowFont, align=center] at ([yshift=-0.7cm]corte.north) {I N F O R M E \ \ T É C N I C O};
+        \node[anchor=north, text=white, font=\CoverTitleFont, align=center, text width=13.4cm] at ([yshift=-1.25cm]corte.north) {Guía de especies nativas del\\ Bosque Miyawaki en Tierra Amigos};
+        \node[anchor=south, text=white, font=\CoverFooterFont, align=center] at ([yshift=0.7cm]corte.south) {\textbf{Proyecto} · Bosque Miyawaki};
     \end{tikzpicture}
 
     \begin{center}
-     \vspace*{2.9cm}
+     \vspace*{1cm}
     % {\CoverSubtitleFont\color{DeepGreen}
     %     Selección visual y fichas de especies\\ para un espacio de restauración}\par
 
-    \vspace{0.9cm}
+    \vspace{0.4cm}
     % -----------------------------------------------------------------
     % Imagen de portada: reemplaza \PortadaImagen (definido en el
     % preámbulo) por la ruta de la foto definitiva. Mientras no exista,
@@ -246,8 +287,8 @@ Función en el espacio: & #8
     % -----------------------------------------------------------------
     \begin{tikzpicture}
         \IfFileExists{\PortadaImagen}{%
-            \node[draw=ForestGreen, line width=1.3pt, inner sep=3.2mm, fill=white] {%
-                \includegraphics[width=12cm,height=15.6cm,keepaspectratio]{\PortadaImagen}%
+            \node[draw=ForestGreen, line width=1.3pt, inner sep=2.7mm, fill=white] {%
+                \includegraphics[width=10cm,height=13.1cm,keepaspectratio]{\PortadaImagen}%
             };
         }{%
             \fill[SoftGreen] (0,0) rectangle (7.6,8.6);
@@ -267,15 +308,16 @@ Función en el espacio: & #8
     \vspace*{0.6cm}
     \end{center}
 \end{titlepage}
+\DesactivarSangrado
 \hypersetup{pageanchor=true}
 
-{\setlength{\parskip}{0pt}\tableofcontents}
+{\linespread{0.94}\small\setlength{\parskip}{0pt}\tableofcontents}
 \newpage
 
 \section{Historia del proyecto}
 
 \subsection{Una alianza comunitaria}
-El proyecto Bosque Miyawaki para Tierra Amigos se realizó en conjunto con la comunidad de la Villa Parque San Carlos Cordillera. Consistió en la realización de una hermosa reforestación de especies nativas en el pasaje peatonal del sector. Fue un trabajo colaborativo en el que la iniciativa estudiantil de la UC Contemplación Natural (La Raíz) trabajó a la par con la JJVV Parque San Carlos Cordillera y la Fundación Parque Natural Cerro La Ballena. Además, se contó con el apoyo de la iniciativa estudiantil Manos en la Tierra (La Raíz), la agrupación territorial Chinitas, la donación de plantas por parte de Biocys y la colaboración en distintas labores de la Municipalidad de Puente Alto.
+El proyecto Bosque Miyawaki para Tierra Amigos se realizó en conjunto con la comunidad de la Villa Parque San Carlos Cordillera. Consistió en la realización de una hermosa reforestación de especies nativas en el pasaje peatonal del sector. Fue un trabajo colaborativo en el que la iniciativa estudiantil de la UC Contemplación Natural (La Raíz) trabajó a la par con la JJVV Parque San Carlos Cordillera y la Fundación Parque Natural Cerro La Ballena. Además, se contó con el apoyo de la iniciativa estudiantil Manos en la Tierra (La Raíz), Reverdecer (La Raíz), la agrupación territorial Chinitas, la donación de plantas por parte de Biocys y la colaboración en distintas labores de la Municipalidad de Puente Alto.
 
 \subsection{Seis instancias de encuentro}
 Se realizaron alrededor de seis instancias de intervención a lo largo de los meses de julio y agosto de 2026. Cada una de ellas se ejecutó de manera participativa, con el objetivo de integrar a la comunidad para que fuera parte activa en el codiseño y la posterior apropiación de su propio espacio.
@@ -283,8 +325,8 @@ Se realizaron alrededor de seis instancias de intervención a lo largo de los me
 La primera intervención tuvo lugar el \textbf{5 de julio} con el primer encuentro comunitario en la sede vecinal Parque San Carlos Cordillera. Se contó con la participación de la Fundación Parque Natural Cerro La Ballena para presentar el proyecto a los vecinos y vecinas. Se realizaron juegos de integración y un taller denominado ``El árbol de sueños y piedras'', cuyo propósito fue recoger las expectativas de la comunidad frente al proyecto.
 
 \begin{center}
-\begin{minipage}{10.5cm}\centering
-  \FotoOEspacio{imagenes/historia-1.jpeg}{10.5cm}{7.4cm}\\[0.3em]
+\begin{minipage}{8.8cm}\centering
+  \FotoOEspacio{imagenes/historia-1.jpeg}{8.8cm}{5.3cm}\\[0.3em]
   {\footnotesize\color{TextGray}\textit{Primer encuentro comunitario, 5 de julio.}}
 \end{minipage}
 \end{center}
@@ -292,8 +334,8 @@ La primera intervención tuvo lugar el \textbf{5 de julio} con el primer encuent
 La segunda instancia se realizó el \textbf{12 de julio} e incluyó el segundo encuentro comunitario, con talleres para adultos y niñeces. En paralelo, se llevó a cabo la primera intervención en terreno mediante la creación de una zanja de infiltración junto a la comunidad. Entre las actividades, destacó un taller enfocado en enseñar a los más jóvenes la importancia del bosque nativo y su cuidado, en el que se les nombró ``Guardianes del bosque'' y crearon maquetas del Bosque Miyawaki.
 
 \begin{center}
-\begin{minipage}{10.5cm}\centering
-  \FotoOEspacio{imagenes/historia-2.jpg}{10.5cm}{7.4cm}\\[0.3em]
+\begin{minipage}{8.8cm}\centering
+  \FotoOEspacio{imagenes/historia-2.jpg}{8.8cm}{5.3cm}\\[0.3em]
   {\footnotesize\color{TextGray}\textit{Taller ``Guardianes del bosque'', 12 de julio.}}
 \end{minipage}
 \end{center}
@@ -303,8 +345,8 @@ La tercera y cuarta instancia se enfocaron en la preparación del terreno, la de
 El \textbf{1 de agosto} se llevó a cabo la gran reforestación de especies nativas junto a una jornada de convivencia e inauguración oficial, que contó con la presencia de dirigenta(s) de la JJVV, la Fundación Parque Natural Cerro La Ballena, la Municipalidad de Puente Alto, voluntarios y, por supuesto, las vecinas y vecinos. La jornada comenzó preparando y pintando las cercas y realizando los hoyos en el terreno. Superada esta etapa, cada asistente tomó una de las 39 herbáceas, arbustos o árboles para poner sus manos en la tierra y dar vida al entorno. El día culminó con la inauguración oficial y una celebración llena de conversación, compartir y alegría por haber concretado uno de los hitos más importantes.
 
 \begin{center}
-\begin{minipage}{10.5cm}\centering
-  \FotoOEspacio{imagenes/historia-3.jpg}{10.5cm}{7.4cm}\\[0.3em]
+\begin{minipage}{8.8cm}\centering
+  \FotoOEspacio{imagenes/historia-3.jpg}{8.8cm}{5.3cm}\\[0.3em]
   {\footnotesize\color{TextGray}\textit{Reforestación e inauguración, 1 de agosto.}}
 \end{minipage}
 \end{center}
@@ -312,8 +354,8 @@ El \textbf{1 de agosto} se llevó a cabo la gran reforestación de especies nati
 La última etapa consistió en el barnizado final, el cierre de la reforestación y la colocación de carteles educativos, los cuales fueron diseñados a mano por el equipo e instalados en conjunto con la comunidad. Con esto, el trabajo quedó concretado.
 
 \begin{center}
-\begin{minipage}{10.5cm}\centering
-  \FotoOEspacio{imagenes/historia-4.jpg}{10.5cm}{7.4cm}\\[0.3em]
+\begin{minipage}{8.8cm}\centering
+  \FotoOEspacio{imagenes/historia-4.jpg}{8.8cm}{5.3cm}\\[0.3em]
   {\footnotesize\color{TextGray}\textit{Carteles educativos instalados con la comunidad.}}
 \end{minipage}
 \end{center}
@@ -345,7 +387,7 @@ Nuestros corazones se van contentos y rebosantes por la labor entregada y por el
 El método Miyawaki lleva el nombre de su creador, Akira Miyawaki, botánico y ecólogo japonés interesado en cómo las especies nativas interactúan entre sí dentro de sus comunidades vegetales. Es una de las técnicas más eficaces para crear rápidamente una cubierta forestal en terrenos degradados por otros usos, como la agricultura o la construcción, y suele destacarse porque sus bosques crecen hasta 10 veces más rápido y resultan hasta 30 veces más densos que una plantación convencional.
 
 \begin{center}
-\FotoOEspacio{imagenes/bosque-miyawaki.jpg}{12cm}{7cm}
+\FotoOEspacio{imagenes/bosque-miyawaki.jpg}{10cm}{5.9cm}
 \end{center}
 
 \subsection{Principios del método}
@@ -403,11 +445,11 @@ Antes de revisar las fichas, esta sección explica brevemente los símbolos y t�
 \section{Resumen comparativo de especies}
 La siguiente tabla permite comparar de un vistazo las doce especies incluidas en este informe antes de revisar cada ficha en detalle.
 
-\normalsize
+\small
 \renewcommand{\arraystretch}{1.4}
 \setlength{\tabcolsep}{4pt}
 \rowcolors{2}{SoftGreen}{white}
-\begin{longtable}{>{\raggedright\arraybackslash\bfseries}p{3.3cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{2.7cm}}
+\begin{longtable}{>{\raggedright\arraybackslash\bfseries}p{2.4cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.6cm} >{\raggedright\arraybackslash}p{1.7cm}}
 \rowcolor{ForestGreen}
 \textcolor{white}{\bfseries Especie} & \textcolor{white}{\bfseries Estrato} & \textcolor{white}{\bfseries Altura} & \textcolor{white}{\bfseries Exposición} & \textcolor{white}{\bfseries Riego} & \textcolor{white}{\bfseries Floración} \\
 \endfirsthead
@@ -418,19 +460,19 @@ Corontillo & Arbusto / arbolito & Variable & Pleno sol & Moderado & Nov.--feb. \
 Huingán & Arbusto alto & Variable & Pleno sol & Moderado & Oct.--dic. \\
 Quebracho & Arbusto / arbolito & Variable & Semisombra & Moderado & Primavera / feb. \\
 Pingo Pingo & Arbusto & Variable & Pleno sol & Bajo & -- \\
-Malva de cerro & Subarbusto & Hasta 1,4 m & Pleno sol & Bajo & Primavera--otoño \\
-Maravilla de campo & Arbusto & Hasta 2 m & Pleno sol & Bajo & Primavera \\
+Malva de cerro & Subarbusto & Hasta 1,4~m & Pleno sol & Bajo & Primavera--otoño \\
+Maravilla de campo & Arbusto & Hasta 2~m & Pleno sol & Bajo & Primavera \\
 Ruby / Moradilla & Hierba / subarbusto & Variable & Pleno sol & Bajo (goteo) & Fin invierno--otoño \\
-Mirabilis ovata & Hierba perenne & 0,15--0,60 m & Pleno sol & Muy bajo & -- \\
-Pata de guanaco & Herb. suculenta & 15--70 cm & Pleno sol & Muy bajo & Primavera--verano \\
-Poquil & Herbácea & 0,15--0,60 m & Pleno sol & Bajo & Tras lluvias \\
+Mirabilis ovata & Hierba perenne & 0,15--0,60~m & Pleno sol & Muy bajo & -- \\
+Pata de guanaco & Herb. suculenta & 15--70~cm & Pleno sol & Muy bajo & Primavera--verano \\
+Poquil & Herbácea & 0,15--0,60~m & Pleno sol & Bajo & Tras lluvias \\
 \end{longtable}
 \normalsize
 
 \newpage
 \section{Especies arbustivas y arborescentes}
 
-\Needspace{7cm}
+\Needspace{7.5cm}
 \subsection{Corontillo}
 
 \speciescard
@@ -455,9 +497,7 @@ El corontillo es un arbusto o pequeño árbol endémico de Chile, caracterizado 
     \item \textbf{Compatibilidad con el sitio:} es adecuada para espacios urbanos secos y soleados. Sin embargo, se debe evitar su plantación en suelos excesivamente fértiles o blandos, ya que puede desarrollar abundante follaje, pero reducir su capacidad reproductiva.
 \end{itemize}
 
-\newpage
-
-\Needspace{7cm}
+\Needspace{7.5cm}
 \subsection{Huingán}
 
 \speciescard
@@ -482,9 +522,7 @@ El huingán es un arbusto alto, ampliamente adaptado a condiciones de sequía, a
     \item \textbf{Compatibilidad con el sitio:} es una especie adecuada para espacios urbanos secos y soleados, especialmente en sectores donde se busca incorporar vegetación resistente, de bajo mantenimiento y con valor ecológico para la fauna local.
 \end{itemize}
 
-\newpage
-
-\Needspace{7cm}
+\Needspace{7.5cm}
 \subsection{Quebracho}
 
 \speciescard
@@ -515,7 +553,7 @@ El quebracho es una especie endémica de Chile, presente desde la Región de Coq
 
 \section{Especies xerófitas y herbáceas}
 
-\Needspace{7cm}
+\Needspace{11cm}
 \subsection{Pingo Pingo}
 
 \speciescard
@@ -540,9 +578,7 @@ El pingo pingo es un arbusto nativo de hábitos postrados o erectos, altamente a
     \item \textbf{Usos medicinales:} la decocción de sus ramas se utiliza para tratar problemas urinarios y prostáticos, actuando como depurativo y diurético suave. También se emplea para calmar dolores estomacales y resfríos.
 \end{itemize}
 
-\newpage
-
-\Needspace{7cm}
+\Needspace{11cm}
 \subsection{Malva de cerro}
 
 \speciescard
@@ -566,9 +602,7 @@ La malva de cerro es un subarbusto endémico de Chile, perteneciente a la famili
     \item \textbf{Compatibilidad con el sitio:} requiere pleno sol y se adapta bien a condiciones urbanas secas, siempre que el suelo tenga buen drenaje. Es una especie especialmente adecuada para aportar cobertura, color estacional y recursos florales para polinizadores nativos.
 \end{itemize}
 
-\newpage
-
-\Needspace{7cm}
+\Needspace{11cm}
 \subsection{Maravilla de campo o Incienso}
 
 \speciescard
@@ -594,9 +628,7 @@ La maravilla de campo, también conocida como incienso, es un arbusto endémico 
     \item \textbf{Compatibilidad con el sitio:} presenta una alta plasticidad agroecológica, adaptándose a distintas condiciones de la Región Metropolitana. Su carácter pionero la hace especialmente útil para colonizar suelos erosionados o degradados, aportar cobertura vegetal y favorecer la llegada de polinizadores.
 \end{itemize}
 
-\newpage
-
-\Needspace{7cm}
+\Needspace{11cm}
 \subsection{Ruby / Moradilla}
 
 \speciescard
@@ -619,9 +651,7 @@ La moradilla es una hierba perenne siempreverde de la familia de las amarantáce
     \item \textbf{Compatibilidad con el sitio:} florece y fructifica tanto en suelos pedregosos como con materia orgánica, y tolera riego por goteo o por aspersión. Es medianamente tolerante y atrae polinizadores dípteros e himenópteros (abejas nativas). Recomendada para espacios intermedios o amplios, en macizos con arbustos y herbáceas o macizos herbáceos, en segundo plano; apta para parques, plazas o platabandas.
 \end{itemize}
 
-\newpage
-
-\Needspace{7cm}
+\Needspace{11cm}
 \subsection{Mirabilis ovata}
 
 \speciescard
@@ -643,9 +673,7 @@ Es una hierba xerófila perenne extremadamente resistente, nativa y con presenci
     \item \textbf{Compatibilidad con el sitio:} altamente compatible con las laderas áridas de la región, tolerando un amplio rango altitudinal, desde el nivel del mar hasta los 3.200 m s.\,n.\,m.
 \end{itemize}
 
-\newpage
-
-\Needspace{7cm}
+\Needspace{11cm}
 \subsection{Pata de guanaco}
 
 \speciescard{Pata de guanaco}
@@ -665,9 +693,7 @@ Es una herbácea suculenta perenne, extremadamente resistente y de gran valor or
     \item \textbf{Compatibilidad con el sitio:} tiene un comportamiento hídrico excepcional, puede sobrevivir más de dos meses sin riego en pleno verano sin mostrar signos de deshidratación; aunque prefiere condiciones secas, curiosamente también tolera ciertos excesos de humedad edáfica. Requiere pleno sol y suelos con excelente drenaje; tolera heladas de hasta -5\,\textdegree C, pero es intolerante a la nieve.
 \end{itemize}
 
-\newpage
-
-\Needspace{7cm}
+\Needspace{11cm}
 \subsection{Poquil}
 
 \speciescard
@@ -694,11 +720,9 @@ La plantación cercana de estas especies puede organizarse como una asociación 
 
 \vspace{0.3cm}
 % ---------------------------------------------------------------------------
-% Cuadrícula 2x2 de tarjetas temáticas. Cada tarjeta conserva íntegramente
+% Tarjetas temáticas a todo el ancho. Cada tarjeta conserva íntegramente
 % el texto original de su subsección (párrafo introductorio + itemize).
 % ---------------------------------------------------------------------------
-\noindent
-\begin{minipage}[t]{0.487\linewidth}
 \begin{tcolorbox}[
     colback=white,
     colframe=ForestGreen,
@@ -715,8 +739,6 @@ La combinación de árboles como Huingán, Corontillo y Quebracho con arbustos c
     \item \textbf{Microclima:} la diversidad de alturas ayuda a moderar la temperatura del suelo y a generar un ambiente más fresco y protegido.
 \end{itemize}
 \end{tcolorbox}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.487\linewidth}
 \begin{tcolorbox}[
     colback=white,
     colframe=ForestGreen,
@@ -733,11 +755,10 @@ Las especies seleccionadas no solo conviven, sino que también se potencian entr
     \item \textbf{Estabilidad del sustrato:} especies arbustivas como Corontillo y Malva de cerro ayudan a fijar laderas degradadas y protegen a las herbáceas más pequeñas.
 \end{itemize}
 \end{tcolorbox}
-\end{minipage}
 
-\vspace{0.4cm}
-\noindent
-\begin{minipage}[t]{0.487\linewidth}
+% Dos tarjetas por página: las dos últimas van junto al cierre.
+\newpage
+
 \begin{tcolorbox}[
     colback=white,
     colframe=ForestGreen,
@@ -754,8 +775,7 @@ La diversidad vegetal favorece el equilibrio natural del sistema y reduce la dep
     \item \textbf{Equilibrio ecológico:} una mayor biodiversidad de insectos benéficos ayuda a mantener bajo control a posibles plagas.
 \end{itemize}
 \end{tcolorbox}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.487\linewidth}
+
 \begin{tcolorbox}[
     colback=white,
     colframe=ForestGreen,
@@ -772,7 +792,6 @@ La mayoría de estas especies se ubica en rangos de adaptación cercanos, lo que
     \item \textbf{Manejo común:} pueden mantenerse bajo un mismo programa de riego sin generar desequilibrios importantes entre especies.
 \end{itemize}
 \end{tcolorbox}
-\end{minipage}
 
 \vspace{0.5cm}
 \begin{center}
@@ -784,23 +803,24 @@ En conjunto, la plantación mixta permite ahorrar agua y, al mismo tiempo, resti
 {\color{AccentGold}\rule{6.5cm}{0.8pt}}
 \end{center}
 
-\newpage
-
+% Sin salto de página forzado: en B5 la última tarjeta de la sección
+% anterior queda sola en su página y el protocolo aprovecha ese espacio.
+\Needspace{8cm}
 \section{Protocolo general de riego}
 % Todas las especies de este informe comparten un mismo calendario de riego activo, concentrado entre octubre y abril, con mayor frecuencia durante enero y febrero. La siguiente tabla lo detalla mes a mes, desde el invierno hasta el fin del otoño. Los volúmenes son por planta y por cada riego: el estrato alto agrupa a Corontillo, Huingán y Quebracho, y el estrato bajo al resto de las especies. La Maravilla de campo recibe el volumen de uno u otro estrato según su tamaño (4 a 8 L semanales, como indica su ficha).
 
 % El agua se aplica de forma localizada en la zona de raíces, lejos del cuello de cada planta para evitar hongos. Antes de cada riego conviene revisar la humedad del suelo a unos 10\,cm de profundidad (con el dedo, una calicata pequeña o un sensor): si está húmedo, el riego se pospone.
 
-{\small
+{\footnotesize
 \renewcommand{\arraystretch}{1.35}
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
 \rowcolors{2}{SoftGreen}{white}
-\begin{longtable}{>{\raggedright\arraybackslash\bfseries}p{2.3cm}
-                  >{\raggedright\arraybackslash}p{3.0cm}
-                  >{\centering\arraybackslash}p{1.6cm}
-                  >{\centering\arraybackslash}p{1.6cm}
-                  >{\centering\arraybackslash}p{1.7cm}
-                  >{\raggedright\arraybackslash}p{4.7cm}}
+\begin{longtable}{>{\raggedright\arraybackslash\bfseries}p{1.75cm}
+                  >{\raggedright\arraybackslash}p{2.5cm}
+                  >{\centering\arraybackslash}p{1.45cm}
+                  >{\centering\arraybackslash}p{1.45cm}
+                  >{\centering\arraybackslash}p{1.5cm}
+                  >{\raggedright\arraybackslash}p{3.25cm}}
 \rowcolor{ForestGreen}
 \textcolor{white}{Periodo} &
 \textcolor{white}{\bfseries Frecuencia} &
@@ -835,7 +855,7 @@ Inicio del verano\newline{\normalfont diciembre} &
 No regar entre las 11:00 y las 18:00. Revisar las plantas al amanecer: si amanecen marchitas, les falta agua. \\
 Pleno verano\newline{\normalfont ene.--feb.} &
 2 riegos por semana (en el programador: cada 3 días). &
-4 L\newline(8 L/sem.) & 2 L\newline(4 L/sem.) & 06:00--07:00 &
+4 L\newline(8\,L/sem.) & 2 L\newline(4\,L/sem.) & 06:00--07:00 &
 No mojar el follaje de Ruby. Si las plantas amanecen marchitas, sumar un tercer riego. La Maravilla de campo seca sus hojas en verano: es normal, no aumentar el riego. Pata de guanaco y Mirabilis ovata no necesitan aporte extra. \\
 Otoño temprano\newline{\normalfont marzo} &
 Volver a 1 riego por semana. &
@@ -863,7 +883,7 @@ El riego del bosque se automatiza con un programador digital RainPoint de una zo
 \small
 \renewcommand{\arraystretch}{1.3}
 \rowcolors{2}{SoftGreen}{white}
-\begin{tabular}{>{\bfseries}p{4.2cm} p{9.6cm}}
+\begin{tabular}{>{\bfseries}p{3.6cm} p{9.0cm}}
 \rowcolor{ForestGreen}
 \textcolor{white}{Característica} & \textcolor{white}{\bfseries Valor} \\
 Duración de cada riego & 1 minuto a 3 horas 59 minutos \\
@@ -882,7 +902,7 @@ El programador se maneja con un dial giratorio y tres botones. Cada posición de
 
 \begin{center}
 \begin{tikzpicture}[font=\sffamily\scriptsize]
-  \def\R{2.7}
+  \def\R{2.3}
   % sectores del dial (sentido horario desde arriba)
   \foreach \a/\col in {90/DeepGreen, 30/ForestGreen, -30/DeepGreen, -90/ForestGreen, -150/AccentGold, 150/TextGray}{
     \fill[\col] (0,0) -- (\a+30:\R) arc (\a+30:\a-30:\R) -- cycle;
@@ -891,22 +911,23 @@ El programador se maneja con un dial giratorio y tres botones. Cada posición de
     \draw[white, line width=1.2pt] (0,0) -- (\a:\R);
   }
   \foreach \a/\lab/\es in {90/SET CLOCK/Hora actual, 30/START TIME/Hora de inicio, -30/HOW LONG/Duración, -90/HOW OFTEN/Frecuencia, -150/ON/Automático, 150/OFF/Apagado}{
-    \node[text=white, align=center, font=\sffamily\tiny] at (\a:1.7) {\textbf{\lab}\\[-1pt]\es};
+    \node[text=white, align=center, font=\sffamily\tiny] at (\a:1.45) {\textbf{\lab}\\[-1pt]\es};
   }
-  \fill[white] (0,0) circle (0.42);
+  \fill[white] (0,0) circle (0.4);
   \node[text=DeepGreen, align=center, font=\sffamily\tiny\bfseries] at (0,0) {DIAL};
-  \draw[->, thick, DeepGreen] (95:3.0) arc (95:40:3.0);
-  \node[DeepGreen, font=\sffamily\tiny, align=center] at (64:3.45) {girar para\\guardar};
+  \draw[->, thick, DeepGreen] (95:2.55) arc (95:40:2.55);
+  \node[DeepGreen, font=\sffamily\tiny, align=center] at (64:2.85) {girar para\\guardar};
   % botones
-  \begin{scope}[xshift=3.6cm]
-    \foreach \y/\b/\d in {1.3/{OK / MANUAL}/{Confirma valores. En ON, mantener 3~a~5\,s: riego manual}, 0/{DELAY / $+$}/{Sube valores. En ON, mantener 3~a~5\,s: retraso por lluvia}, -1.3/{$-$}/{Baja valores}}{
+  \begin{scope}[xshift=3.2cm]
+    \foreach \y/\b/\d in {1.4/{OK / MANUAL}/{Confirma valores. En ON, mantener 3~a~5\,s: riego manual}, 0.3/{DELAY / $+$}/{Sube valores. En ON, mantener 3~a~5\,s: retraso por lluvia}, -0.8/{$-$}/{Baja valores}}{
       \node[draw=ForestGreen, fill=SoftGreen, rounded corners=3pt, minimum width=2.5cm, minimum height=0.7cm, font=\sffamily\scriptsize\bfseries, text=DeepGreen] at (1.05,\y) {\b};
-      \node[anchor=west, text width=5.2cm, text=TextGray] at (2.3,\y) {\d};
+      \node[anchor=west, text width=4.2cm, text=TextGray] at (2.3,\y) {\d};
     }
+    % Leyenda dentro del dibujo, junto a la base del dial, para que nunca
+    % quede separada del esquema por un salto de página.
+    \node[anchor=south west, inner sep=0pt, text width=6.5cm, align=left, font=\rmfamily\footnotesize\itshape, text=TextGray] at (-0.2,-\R) {Esquema referencial del dial y los botones; los rótulos del equipo están en inglés.};
   \end{scope}
 \end{tikzpicture}
-
-{\footnotesize\color{TextGray} Esquema referencial del dial y los botones; los rótulos del equipo están en inglés.\par}
 \end{center}
 
 \subsection{Instalación}
@@ -956,17 +977,17 @@ Cada paso se ajusta con los botones $+$ y $-$; \textbf{OK} solo alterna entre ho
 \subsection{Programa por temporada}
 La siguiente tabla traduce el calendario de la sección anterior a los valores que se ingresan en el programador, considerando goteros de 4 L/h (estrato alto) y 2 L/h (estrato bajo). Como el equipo no permite elegir días de la semana, los dos riegos semanales de enero y febrero se programan cada 3 días, ajustando la duración para mantener el volumen semanal.
 
-{\small
+{\footnotesize
 \renewcommand{\arraystretch}{1.35}
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3pt}
 \rowcolors{2}{SoftGreen}{white}
-\begin{longtable}{>{\raggedright\arraybackslash\bfseries}p{2.2cm}
-                  >{\centering\arraybackslash}p{1.3cm}
-                  >{\centering\arraybackslash}p{1.3cm}
-                  >{\centering\arraybackslash}p{1.6cm}
-                  >{\centering\arraybackslash}p{1.6cm}
-                  >{\centering\arraybackslash}p{2.0cm}
-                  >{\raggedright\arraybackslash}p{4.1cm}}
+\begin{longtable}{>{\raggedright\arraybackslash\bfseries}p{1.8cm}
+                  >{\centering\arraybackslash}p{1.2cm}
+                  >{\centering\arraybackslash}p{1.1cm}
+                  >{\centering\arraybackslash}p{1.45cm}
+                  >{\centering\arraybackslash}p{1.15cm}
+                  >{\centering\arraybackslash}p{1.45cm}
+                  >{\raggedright\arraybackslash}p{3.55cm}}
 \rowcolor{ForestGreen}
 \textcolor{white}{Periodo} &
 \textcolor{white}{\bfseries Dial} &
@@ -1046,7 +1067,7 @@ El fabricante indica no usar el programador bajo 3\,\textdegree C, porque el agu
 \small
 \renewcommand{\arraystretch}{1.3}
 \rowcolors{2}{SoftGreen}{white}
-\begin{tabular}{>{\bfseries}p{3.4cm} p{10.4cm}}
+\begin{tabular}{>{\raggedright\arraybackslash\bfseries}p{3.0cm} p{9.6cm}}
 \rowcolor{ForestGreen}
 \textcolor{white}{Frecuencia} & \textcolor{white}{\bfseries Tarea} \\
 Cada semana (oct.--abr.) & Revisar la pantalla: indicador de pilas, hora actual y próximo riego. Con pilas bajas la válvula se cierra sola y el bosque queda sin riego. \\
@@ -1061,7 +1082,7 @@ Al guardarlo & Sacar las pilas, limpiar el filtro y revisar que el conducto inte
 \renewcommand{\arraystretch}{1.35}
 \setlength{\tabcolsep}{4pt}
 \rowcolors{2}{SoftGreen}{white}
-\begin{longtable}{>{\raggedright\arraybackslash\bfseries}p{3.6cm} >{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{6.0cm}}
+\begin{longtable}{>{\raggedright\arraybackslash\bfseries}p{3.4cm} >{\raggedright\arraybackslash}p{3.9cm} >{\raggedright\arraybackslash}p{5.0cm}}
 \rowcolor{ForestGreen}
 \textcolor{white}{Problema} & \textcolor{white}{\bfseries Causa probable} & \textcolor{white}{\bfseries Solución} \\
 \endfirsthead
@@ -1078,7 +1099,7 @@ Las pilas duran poco & Pilas usadas, de carbón o recargables & Usar 2 pilas alc
 \end{longtable}
 }
 
-\newpage
+\Needspace{6cm}
 \section*{Referencias}
 \addcontentsline{toc}{section}{Referencias}
 \urlstyle{same}
@@ -1091,5 +1112,42 @@ Las pilas duran poco & Pilas usadas, de carbón o recargables & Usar 2 pilas alc
 \item Fernández, F., Chiang, L. y Figueroa, J. (Eds.). (2025). \textit{Guía de recomendaciones para jardines eficientes en el espacio público en la Región Metropolitana}. Universidad Central de Chile.
 \item RainPoint. (s.f.). \textit{ITV105 mini digital sprinkler timer: User manual} [Manual de usuario].
 \end{list}
+
+\newpage
+\section*{Notas}
+\addcontentsline{toc}{section}{Notas}
+% Las líneas se repiten hasta completar la página. Para cambiar el
+% espacio entre ellas, ajusta el alto de la \vbox.
+\xleaders\vbox to 8mm{\vfil\hbox{\color{ForestGreen!45}\rule{\linewidth}{0.4pt}}}\vfill
+\clearpage
+
+\ActivarSangrado
+\thispagestyle{empty}
+% -----------------------------------------------------------------------
+% Contraportada: mismos colores y franjas que la portada, con los acentos
+% circulares reflejados para que ambas tapas se lean como una sola pieza.
+% -----------------------------------------------------------------------
+\begin{tikzpicture}[remember picture,overlay]
+    \MarcarCorte
+    \fill[WarmSand] (current page.south west) rectangle (current page.north east);
+    \fill[ForestGreen] (current page.north west) rectangle ([yshift=-4.2cm]current page.north east);
+    \fill[ForestGreen] (current page.south west) rectangle ([yshift=2.3cm]current page.south east);
+    \fill[SoftGreen, opacity=0.4] ([xshift=2.2cm,yshift=-3.9cm]corte.north east) circle (2.5cm);
+    \fill[AccentGold, opacity=0.20] ([xshift=-16cm,yshift=-3.9cm]corte.north east) circle (2.2cm);
+    \fill[AccentGold, opacity=0.16] ([xshift=-1.25cm,yshift=1.25cm]corte.south east) circle (3.2cm);
+    \node[text width=11cm, align=center] at ([yshift=-0.7cm]corte.center) {%
+        {\color{AccentGold}\rule{6.5cm}{0.8pt}}\par
+        \vspace{0.7cm}
+        {\fontfamily{ptm}\selectfont\itshape\fontsize{17}{23}\selectfont\color{DeepGreen}
+        «Solo se cuida lo que se ama\\ y solo se ama lo que se conoce»}\par
+        \vspace{0.7cm}
+        {\color{AccentGold}\rule{6.5cm}{0.8pt}}\par
+        \vspace{0.7cm}
+        {\CoverSubtitleFont\color{TextGray}
+        La regeneración de la tierra y del tejido social no se limita a unos metros cuadrados en una villa de Puente Alto; vive también en el espíritu de nuestros voluntarios, voluntarias y, sobre todo, en las niñeces que son cuna de esperanza.}\par
+    };
+    \node[anchor=south, text=white, font=\CoverFooterFont, align=center] at ([yshift=0.7cm]corte.south) {\textbf{Proyecto} · Bosque Miyawaki};
+\end{tikzpicture}
+\clearpage
 
 \end{document}

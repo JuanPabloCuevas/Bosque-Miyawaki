@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1792451414.75003 "c:/Users/pcjp2/OneDrive - Universidad Católica de Chile/GitHub/Bosque Miyawaki/informe_especies_nativas.tex" "informe_especies_nativas.pdf" "informe_especies_nativas" 1792451420.38639 0
+["pdflatex"] 1796316173.99503 "c:/Users/pcjp2/OneDrive - Universidad Católica de Chile/GitHub/Bosque Miyawaki/informe_especies_nativas.tex" "informe_especies_nativas.pdf" "informe_especies_nativas" 1796316178.41872 0
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/base/8r.enc" 1747025924 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1776186585 2375 baa924870cfb487815765f9094cf3728 ""
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc" 1776186585 2840 216e6e45ad352e2456e1149f28885bee ""
@@ -171,6 +171,7 @@
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-cmr.cfg" 1776186598 22906 2122f73c0e7dc828f24240c2422dfe25 ""
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-ppl.cfg" 1776186598 6374 f178b3503ad84f93c65c2e44f7dd5a67 ""
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/microtype/mt-ptm.cfg" 1776186598 12427 a6802929d6bd2a4ba6d4f5db602da2b4 ""
+  "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/needspace/needspace.sty" 1788903143 1297 95e05b694b6d7375c39c5145fe24b731 ""
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pdfcol/pdfcol.sty" 1766877731 8086 ac143843b6ea88d172677dc3ed532925 ""
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty" 1776186626 1090 bae35ef70b3168089ef166db3e66f5b2 ""
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty" 1776186626 373 00b204b1d7d095b892ad31a7494b0373 ""
@@ -206,10 +207,10 @@
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/url/url.sty" 1776186754 12796 8edb7d69a20b857904dd0ea757c14ec9 ""
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty" 1776186758 55384 b454dec21c2d9f45ec0b793f0995b992 ""
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-dist/web2c/texmf.cnf" 1749930267 42213 4e2ca030e8e2640502016e9e45868dcb ""
-  "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1792369194 136755 104fbdc179b970c9e99711ba5a513ec1 ""
-  "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1765580424 2248604 c1877bb9d9da65227e498722b9f18035 ""
+  "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1796073244 268147 2724538061456d1c9125b9c02fd1470a ""
+  "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf-var/web2c/pdftex/pdflatex.fmt" 1794335260 2248787 ee9f9aed9d27182b2c5c00f99f857474 ""
   "c:/Users/pcjp2/AppData/Roaming/TinyTeX/texmf.cnf" 1747025990 956 dbeceba109d3f7dd659079c9ad6f4ec2 ""
-  "c:/Users/pcjp2/OneDrive - Universidad Católica de Chile/GitHub/Bosque Miyawaki/informe_especies_nativas.tex" 1792451407 71455 3d15413bed063592b24125e317114e0d ""
+  "c:/Users/pcjp2/OneDrive - Universidad Católica de Chile/GitHub/Bosque Miyawaki/informe_especies_nativas.tex" 1796316164 75673 6be8204bfbe413f91db6fa781b1d93bf ""
   "imagenes/bosque-miyawaki.jpg" 1792448632 126808 3e51431bd20b11995e1106b188750cd8 ""
   "imagenes/corontillo.jpg" 1789579013 133614 bbc85c048e72d28a3e928cc0a8fdf483 ""
   "imagenes/historia-1.jpeg" 1792336492 165136 a2c09bf769e60f74157e24b78447597f ""
@@ -226,10 +227,10 @@
   "imagenes/portada.jpg" 1792448741 494179 ee6cf9c0f351ef9ff3c6dba60b52cc59 ""
   "imagenes/quebracho.jpg" 1784487604 208496 dcdc705974b1e79fe91b45fb5c83f4f3 ""
   "imagenes/ruby.jpg" 1789572498 666856 8200f78177a13981ea054fc2e93c3b41 ""
-  "informe_especies_nativas.aux" 1792451418 5972 29c4436d13d0a43c6bbfc1f6a5aba43c "pdflatex"
-  "informe_especies_nativas.out" 1792451418 6079 ef614cb8a4e4dece435c590a799109e6 "pdflatex"
-  "informe_especies_nativas.tex" 1792451407 71455 3d15413bed063592b24125e317114e0d ""
-  "informe_especies_nativas.toc" 1792451418 3232 9d8c8a6055d00af26ad64b7b1df90c07 "pdflatex"
+  "informe_especies_nativas.aux" 1796316177 6102 fef0ee5c35a2d378d844d8c6710770d4 "pdflatex"
+  "informe_especies_nativas.out" 1796316177 6146 d860507dbab4732af6ede443e3e47aab "pdflatex"
+  "informe_especies_nativas.tex" 1796316164 75673 6be8204bfbe413f91db6fa781b1d93bf ""
+  "informe_especies_nativas.toc" 1796316177 3278 0dd8a751e95f76ca552a30dbfb686584 "pdflatex"
   (generated)
   "informe_especies_nativas.aux"
   "informe_especies_nativas.log"
